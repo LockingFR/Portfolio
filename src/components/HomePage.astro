@@ -21,7 +21,7 @@ const intro = english
     <p class="home-intro">{intro}</p>
     <div class="actions home-actions">
       <a class="button primary" href={paths.projects}>{english ? 'Explore my projects' : 'Voir mes projets'}</a>
-      <a class="button secondary" href={english ? paths.contact : '/edinamic/'}>{english ? 'Discuss a project' : 'Discuter d’un projet'}</a>
+      <a class="button secondary" href={english || !quotes ? paths.contact : '/edinamic/'}>{english ? 'Discuss a project' : quotes ? 'Discuter d’un projet' : 'Me contacter'}</a>
     </div>
     <nav class="hero-links" aria-label={english ? 'Professional profiles' : 'Profils professionnels'}>
       <a href={paths.about}>{english ? 'My background' : 'Mon parcours'}</a>
@@ -53,8 +53,12 @@ const intro = english
   <section class="container contact-banner closing-banner" aria-labelledby="services">
     <div>
       <p class="eyebrow">{english ? 'Working together' : 'Prestations · E-DInamic'}</p>
-      <h2 id="services">{english ? 'Have a project in mind?' : 'Parlons de votre projet.'}</h2>
-      <p>{english ? 'Get in touch to discuss a website, an automation or a role on your team.' : 'Création de site, automatisation et intégration IA autour de Saint-Malo ou à distance.'}</p>
+      <h2 id="services">{english ? 'Have a project in mind?' : quotes ? 'Parlons de votre projet.' : 'E-DInamic est en pause.'}</h2>
+      <p>{english
+        ? 'Get in touch to discuss a website, an automation or a role on your team.'
+        : quotes
+          ? 'Création de site, automatisation et intégration IA autour de Saint-Malo ou à distance.'
+          : 'Découvrez les prestations envisagées autour de Saint-Malo.'}</p>
     </div>
     <a class="button primary" href={english ? paths.contact : quotes ? '/devis/' : '/edinamic/'}>{english ? 'Get in touch' : quotes ? 'Demander un devis' : 'Découvrir E-DInamic'}</a>
   </section>

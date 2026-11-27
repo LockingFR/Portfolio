@@ -2,7 +2,7 @@ export const site = {
   name: 'Nikolaz Voisson',
   email: 'contact@nikolazvoisson.com',
   github: 'https://github.com/LockingFR',
-  linkedin: 'https://www.linkedin.com/in/nikolaz-voisson',
+  linkedin: 'https://www.linkedin.com/in/nikolaz-voisson/',
   origin: 'https://www.nikolazvoisson.com',
 };
 

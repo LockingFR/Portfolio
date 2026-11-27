@@ -37,7 +37,7 @@ const available = local || Boolean(siteKey && (!preview || previewFormOrigin()))
     <small id="message-note">{english ? '20 to 3,000 characters. Avoid including passwords or sensitive data.' : 'De 20 à 3 000 caractères. Évitez d’inclure des mots de passe ou des données sensibles.'}</small>
   </div>
   <div hidden aria-hidden="true"><label for="website">{english ? 'Website' : 'Site internet'}</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
-  <p class="form-note">{english ? 'Nikolaz Voisson uses this information to reply to your message.' : 'Nikolaz Voisson utilise ces informations pour répondre à votre demande.'} <a href="/confidentialite/">{english ? 'Privacy and data rights (French)' : 'Données personnelles et droits'}</a>.</p>
+  <p class="form-note">{english ? 'Nikolaz Voisson uses this information to reply to your message.' : 'Nikolaz Voisson utilise ces informations pour répondre à votre demande.'} <a href={english ? '/confidentialite/#english' : '/confidentialite/'}>{english ? 'Privacy and data rights' : 'Données personnelles et droits'}</a>.</p>
   {!local && siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="inquiry" data-theme="auto" data-language={language} data-size="flexible"></div>}
   <p class="form-status" tabindex="-1" role="status" aria-live="polite" data-status></p>
   <button class="button primary" type="submit">{english ? 'Send message' : quote ? 'Envoyer ma demande' : 'Envoyer mon message'}</button>

@@ -25,3 +25,7 @@ export function canRequestQuote(local: boolean) {
   if (isHostedPreview()) return Boolean(previewFormOrigin());
   return process.env.EDINAMIC_QUOTES_ENABLED === 'true';
 }
+
+export function canShowContactEmail() {
+  return !isHostedPreview() || !previewFormOrigin();
+}

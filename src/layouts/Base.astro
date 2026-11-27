@@ -87,8 +87,8 @@ const active = (href: string) => path.startsWith(href) || (href === '/contact/' 
         <nav aria-label={english ? 'Footer links' : 'Liens de pied de page'}>
           <a href={site.github}>GitHub</a>
           <a href={site.linkedin}>LinkedIn</a>
-          <a href="/legal/">{english ? 'Legal notice (French)' : 'Mentions légales'}</a>
-          <a href="/confidentialite/">{english ? 'Privacy (French)' : 'Confidentialité'}</a>
+          <a href={english ? '/legal/#english' : '/legal/'}>{english ? 'Legal notice' : 'Mentions légales'}</a>
+          <a href={english ? '/confidentialite/#english' : '/confidentialite/'}>{english ? 'Privacy' : 'Confidentialité'}</a>
         </nav>
       </div>
     </footer>

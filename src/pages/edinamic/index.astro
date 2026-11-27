@@ -17,38 +17,42 @@ const examples = [
   { name: 'JARVIS Omega', image: 'jarvis', href: '/projets/jarvis-omega/', example: 'Tester une interface de supervision et des points de validation humaine.' },
 ];
 const processSteps = [
-  ['Échange', 'Vous décrivez votre activité, votre besoin et les outils déjà en place. Nous repérons ensemble ce qui mérite d’être fait en premier.'],
-  ['Proposition', 'Je vous explique le périmètre proposé, les choix techniques, le délai et le prix du projet.'],
-  ['Réalisation', 'Une fois la proposition acceptée, nous convenons des étapes et des éléments à valider avant la remise.'],
+  ['Échange', 'Le premier échange sert à préciser le besoin, les outils déjà en place et les priorités.'],
+  ['Proposition', 'La proposition précise le périmètre, les choix techniques, le délai et le prix.'],
+  ['Réalisation', 'Après acceptation de la proposition, les étapes et les éléments à valider sont définis avant la remise.'],
 ];
 const faq = [
   ['Je ne sais pas quelle prestation choisir. Par où commencer ?', quotes
     ? 'Décrivez votre objectif et ce qui vous fait perdre du temps aujourd’hui. Vous pouvez choisir « Autre / Je ne sais pas encore » dans le formulaire.'
     : 'Identifiez votre objectif et ce qui vous fait perdre du temps aujourd’hui. Les exemples ci-dessus peuvent vous aider à préciser votre besoin.'],
-  ['Puis-je faire évoluer un site ou une automatisation déjà en place ?', 'Oui. Indiquez ce que vous utilisez et ce que vous aimeriez changer. Le premier échange permet de voir ce qui peut être conservé ou doit être adapté.'],
+  ['Un site ou une automatisation déjà en place peut-il évoluer ?', 'Le premier échange permettrait d’identifier ce qui peut être conservé ou doit être adapté en fonction du besoin.'],
   ['Comment est calculé le devis ?', 'Le devis dépend du périmètre, des outils concernés et des éventuels besoins de suivi. Ces éléments sont précisés dans la proposition avant tout engagement.'],
-  ['Peut-on travailler à distance ?', 'Oui pour les projets qui s’y prêtent, comme un site ou un workflow. Pour une intervention physique, la zone couvre Saint-Malo, Dinard, Cancale et Dinan, selon le besoin.'],
+  ['Quelle zone d’intervention est envisagée ?', 'Saint-Malo, Dinard, Cancale et Dinan pour les interventions sur place. Les sites et certains workflows peuvent se préparer à distance.'],
   ['Que faut-il préparer pour parler d’IA ?', 'Une tâche précise, quelques exemples anonymisés et les règles de validation à respecter suffisent pour commencer. Le choix des outils dépend de vos usages et de vos données.'],
 ];
-const prices = services.filter((service) => publishedPrice(service.key));
+const prices = quotes ? services.filter((service) => publishedPrice(service.key)) : [];
 ---
-<Base title="Création de sites, automatisation et IA à Saint-Malo · E-DInamic"
-  description="E-DInamic accompagne artisans, commerçants, TPE, indépendants et particuliers dans la création de sites, l’automatisation et l’IA autour de Saint-Malo, Dinard, Cancale et Dinan, ou à distance."
+<Base title={quotes ? 'Création de sites, automatisation et IA à Saint-Malo · E-DInamic' : 'E-DInamic · Activité en pause'}
+  description={quotes
+    ? 'E-DInamic accompagne artisans, commerçants, TPE, indépendants et particuliers dans la création de sites, l’automatisation et l’IA autour de Saint-Malo, Dinard, Cancale et Dinan, ou à distance.'
+    : 'E-DInamic est en pause. Découvrez les prestations envisagées autour de Saint-Malo à la reprise de l’activité. Les devis sont fermés.'}
   path="/edinamic/">
   <header class="container sales-hero">
     <div class="sales-copy">
       <p class="eyebrow">E-DInamic · Prestations informatiques</p>
-      <h1>Un site qui présente votre activité<span>.</span></h1>
-      <p class="sales-lead">Des automatisations qui allègent votre quotidien.</p>
-      <p class="intro-text">Création et refonte de sites, automatisation et intégration de l’IA pour les artisans, commerçants, TPE, indépendants et particuliers.</p>
+      <h1>{quotes ? 'Un site qui présente votre activité' : 'E-DInamic est en pause'}<span>.</span></h1>
+      <p class="sales-lead">{quotes ? 'Des automatisations qui allègent votre quotidien.' : 'Les demandes de devis sont fermées.'}</p>
+      <p class="intro-text">{quotes
+        ? 'Création et refonte de sites, automatisation et intégration de l’IA pour les artisans, commerçants, TPE, indépendants et particuliers.'
+        : 'Cette page présente les prestations envisagées si l’activité reprend.'}</p>
       <div class="actions">
-        <a class="button primary" href={quotes ? offerHref('autre') : '#prestations'}>{quotes ? 'Parler de mon projet' : 'Voir les prestations'}</a>
+        <a class="button primary" href={quotes ? offerHref('autre') : '#prestations'}>{quotes ? 'Parler de mon projet' : 'Voir les prestations envisagées'}</a>
         {quotes && <a class="button secondary" href="#prestations">Voir les prestations</a>}
       </div>
-      <p class="sales-location">Saint-Malo, Dinard, Cancale et Dinan · À distance selon le projet</p>
+      <p class="sales-location">{!quotes && 'Zone envisagée · '}Saint-Malo, Dinard, Cancale et Dinan · À distance selon le projet</p>
     </div>
     <nav class="sales-picker" aria-label="Choisir un besoin">
-      <h2>Par quoi commencer&nbsp;?</h2>
+      <h2>{quotes ? 'Par quoi commencer ?' : 'Prestations envisagées'}</h2>
       {starter.map(({ key, label }) => <a href={offerHref(key)}>{label}</a>)}
       {quotes && <a href={offerHref('autre')}>Je ne sais pas encore</a>}
     </nav>
@@ -84,7 +88,7 @@ const prices = services.filter((service) => publishedPrice(service.key));
   </section>
 
   <section class="container sales-section" aria-labelledby="etapes">
-    <div class="section-heading"><h2 id="etapes">Comment se déroule un projet&nbsp;?</h2></div>
+    <div class="section-heading"><h2 id="etapes">{quotes ? 'Comment se déroule un projet ?' : 'Comment se déroulerait un projet ?'}</h2></div>
     <ol class="sales-steps">
       {processSteps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
     </ol>
@@ -109,7 +113,7 @@ const prices = services.filter((service) => publishedPrice(service.key));
       <><div><h2>Décrivez votre besoin.</h2><p>Votre objectif et vos outils actuels suffisent pour engager l’échange.</p></div>
       <a class="button primary" href={offerHref('autre')}>Demander un devis</a></>
     ) : (
-      <div><h2>Demandes de devis</h2><p>Les demandes de devis ouvriront à la reprise de l’activité E-DInamic.</p></div>
+      <div><h2>Demandes de devis</h2><p>Les devis restent fermés tant que l’activité est en pause.</p></div>
     )}
   </section>
 </Base>

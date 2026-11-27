@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Inquiry from '../../components/Inquiry.astro';
-import { isHostedPreview } from '../../data/form-config';
+import { canShowContactEmail } from '../../data/form-config';
 import { site } from '../../data/site';
 ---
 <Base title="Contact · Nikolaz Voisson" description="Contactez Nikolaz Voisson pour un recrutement, une collaboration ou une question sur ses projets." path="/contact/">
@@ -12,9 +12,8 @@ import { site } from '../../data/site';
   </header>
   <div class="container contact-layout">
     <aside class="contact-aside">
-      {!isHostedPreview() && <><h2>Par e-mail</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></>}
-      <p>Vous cherchez une prestation E-DInamic&nbsp;?</p>
-      <a class="text-link" href="/edinamic/">Voir les prestations</a>
+      {canShowContactEmail() && <><h2>Par e-mail</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></>}
+      <a class="text-link" href="/edinamic/">Présentation d’E-DInamic</a>
     </aside>
     <Inquiry />
   </div>

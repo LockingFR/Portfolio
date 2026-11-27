@@ -1,25 +1,41 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { site } from '../../data/site';
+import { legal } from '../../data/legal';
+
+const { publisher } = legal;
 ---
-<Base title="Confidentialité · Nikolaz Voisson" description="Informations sur les données des formulaires de contact et de devis et sur vos droits." path="/confidentialite/">
+<Base title="Confidentialité · Nikolaz Voisson" description="Informations sur le contact par e-mail, l’hébergement du portfolio et vos droits." path="/confidentialite/">
   <div class="container">
     <header class="page-intro"><h1>Confidentialité<span>.</span></h1></header>
     <div class="legal-content">
-      <p class="notice">Brouillon de publication. Les durées proposées et les modalités des prestataires restent à valider.</p>
-      <h2>À quoi servent vos données&nbsp;?</h2>
-      <p>Nikolaz Voisson, responsable du traitement, utilise le nom, l’adresse e-mail et le message pour répondre à votre demande. La catégorie de prestation est également demandée pour un devis. Ces champs sont nécessaires au traitement. Les demandes reçues par ces formulaires ne sont pas ajoutées automatiquement à une liste de prospection.</p>
-      <p>Pour les devis, la base envisagée est la prise de mesures précontractuelles à la demande du visiteur. Pour les autres messages, il s’agit de l’intérêt légitime à répondre aux sollicitations.</p>
-      <h2>Qui reçoit les données&nbsp;?</h2>
-      <p>Dans la configuration prévue, Vercel héberge le site et exécute le formulaire. Cloudflare Turnstile intervient pour vérifier la soumission. Upstash Redis conserve un compteur associé à un identifiant dérivé de l’adresse IP pendant dix minutes. Resend transmet le nom, l’e-mail, le message et, selon le cas, la prestation à la boîte du responsable du traitement.</p>
-      <p>Les envois sont simulés dans l’aperçu local. Une préproduction configurée utilise une boîte de test distincte. Les régions, conditions de conservation des journaux et éventuelles garanties de transfert hors Espace économique européen seront précisées après validation des prestataires.</p>
-      <h2>Durées de conservation proposées</h2>
-      <p>Pour un message de contact, six mois après le dernier échange. Pour une demande de devis sans contrat, douze mois après le dernier échange. Si un contrat est conclu, les pièces utiles suivent les obligations applicables au contrat et à la comptabilité.</p>
-      <h2>Préférence de thème</h2>
-      <p>Le navigateur mémorise la préférence de couleur si vous la modifiez. Aucun outil de mesure d’audience n’est installé dans cette version.</p>
+      <h2>Responsable du traitement</h2>
+      <p>{publisher.name} est responsable du traitement lié à ce portfolio. Pour toute question relative à vos données, écrivez à <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
+      <h2>Contact par e-mail</h2>
+      <p>Le lien de contact ouvre votre messagerie. Si vous m’écrivez, j’utilise votre adresse, le contenu de votre message et les informations que vous choisissez de transmettre pour répondre à votre demande et suivre l’échange. Ce traitement repose sur mon intérêt légitime à répondre aux sollicitations liées au portfolio. Les messages ne sont pas utilisés à des fins de prospection.</p>
+      <p>Cloudflare assure le routage du courrier du domaine et iCloud Mail héberge la boîte que je consulte. Je conserve les demandes ordinaires pendant six mois après le dernier échange. Les échanges nécessaires à l’exécution d’un contrat, au respect d’une obligation légale ou à la gestion d’un litige peuvent être conservés pendant la durée justifiée par ces finalités.</p>
+      <p>Les prestataires peuvent traiter des données hors de l’Espace économique européen. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a> et <a href="https://www.apple.com/fr/legal/privacy/fr-ww/">Apple</a> décrivent leurs garanties, dont les clauses contractuelles types pour les transferts concernés. Vous pouvez demander des précisions à l’adresse de contact.</p>
+      <h2>Hébergement et sécurité</h2>
+      <p>Vercel peut traiter des données techniques comme l’adresse IP, l’heure et le chemin demandé pour fournir et protéger le site. L’intérêt légitime poursuivi est de maintenir son accessibilité et sa sécurité. Lorsque des journaux d’exécution sont générés, l’offre utilisée les conserve une heure. Vercel décrit ses garanties de transfert dans son <a href="https://vercel.com/legal/dpa">accord de traitement des données</a>.</p>
+      <h2>Préférence d’affichage</h2>
+      <p>Si vous choisissez le thème clair ou sombre, le navigateur mémorise cette préférence localement. Vous pouvez l’effacer dans les réglages du navigateur. Le site n’utilise pas de traceur d’audience.</p>
       <h2>Vos droits</h2>
-      <p>Selon votre situation, vous pouvez demander l’accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation du traitement. Vous pouvez vous opposer à un traitement fondé sur l’intérêt légitime.</p>
-      <p>Pour exercer vos droits, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+      <p>Selon les conditions prévues par le RGPD, vous pouvez demander l’accès, la rectification, l’effacement ou la limitation du traitement de vos données et vous opposer à un traitement fondé sur l’intérêt légitime. Écrivez à <a href={`mailto:${publisher.email}`}>{publisher.email}</a> pour exercer vos droits. Vous pouvez également <a href="https://www.cnil.fr/fr/plaintes">adresser une réclamation à la CNIL</a>.</p>
+
+      <section id="english" lang="en">
+        <h2>Privacy notice</h2>
+        <h3>Data controller</h3>
+        <p>{publisher.name} is the data controller for this portfolio. For questions about your data, email <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
+        <h3>Email contact</h3>
+        <p>The contact link opens your email application. If you write to me, I use your email address, message and any information you choose to share to answer and follow up on your enquiry. My legitimate interest is to respond to messages about the portfolio. I do not use these messages for marketing.</p>
+        <p>Cloudflare routes incoming mail for the domain and iCloud Mail hosts the inbox I use. I keep ordinary enquiries for six months after the last exchange. Correspondence needed to perform a contract, comply with a legal obligation or handle a dispute may be kept for as long as justified by those purposes.</p>
+        <p>The providers may process data outside the European Economic Area. <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a> and <a href="https://www.apple.com/legal/privacy/en-ww/">Apple</a> describe safeguards including standard contractual clauses for relevant transfers. You can contact me for details.</p>
+        <h3>Hosting and security</h3>
+        <p>Vercel may process technical data such as IP addresses, request times and paths to serve and protect the site. My legitimate interests are to make the site available and keep it secure. The hosting plan retains function runtime logs for one hour when such logs are generated. Vercel describes its transfer safeguards in its <a href="https://vercel.com/legal/dpa">data processing addendum</a>.</p>
+        <h3>Display preference</h3>
+        <p>If you select light or dark mode, your browser stores the preference locally. You can remove it in your browser settings. The site does not use audience measurement trackers.</p>
+        <h3>Your rights</h3>
+        <p>Subject to the GDPR, you may request access, rectification, erasure or restriction of your personal data and may object to processing based on legitimate interests. To exercise your rights, email <a href={`mailto:${publisher.email}`}>{publisher.email}</a>. You can also <a href="https://www.cnil.fr/fr/plaintes">lodge a complaint with the CNIL</a>.</p>
+      </section>
     </div>
   </div>
 </Base>
