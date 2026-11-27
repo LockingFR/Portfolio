@@ -29,8 +29,8 @@ export const projects = [
   {
     slug: 'lanterne', name: 'Lanterne', category: 'Web & confidentialité',
     summary: 'Un lecteur de sauvegardes locales Signal qui déchiffre et affiche les conversations dans le navigateur.',
-    image: 'lanterne', alt: 'Lanterne affiche une conversation de démonstration dans son lecteur de sauvegardes',
-    caption: 'Capture du lecteur avec une sauvegarde fictive',
+    image: 'lanterne', alt: 'Accueil de Lanterne avec son illustration et le début du lecteur de sauvegardes',
+    caption: 'Accueil de Lanterne avec une sauvegarde fictive ouverte',
     description: 'Lanterne permet de rouvrir une sauvegarde locale Signal au format v2 avec sa clé de récupération. Le déchiffrement et la lecture se font dans le navigateur, sans envoyer la sauvegarde ni la clé à un serveur.',
     facts: [
       ['Parcourir une sauvegarde', 'Ouvrir les conversations, rechercher dans les messages et afficher les médias présents dans la sauvegarde.'],
@@ -44,8 +44,8 @@ export const projects = [
   {
     slug: 'taskboat', name: 'Taskboat', category: 'Web & portabilité',
     summary: 'Un outil d’export Microsoft To Do pour réutiliser ses listes dans Todoist, Obsidian ou un calendrier.',
-    image: 'taskboat', alt: 'Taskboat affiche des listes fictives et les différents formats d’export',
-    caption: 'Capture de l’import JSON avec des tâches fictives',
+    image: 'taskboat', alt: 'Accueil de Taskboat avec les options d’import et des listes fictives chargées',
+    caption: 'Accueil de Taskboat avec un exemple de listes importées',
     description: 'Taskboat transforme un export JSON Microsoft Graph en listes de tâches réutilisables. La lecture du fichier et la génération des formats se font dans le navigateur.',
     facts: [
       ['Importer ses listes', 'Charger un fichier JSON issu de Microsoft Graph et sélectionner les listes à exporter.'],
