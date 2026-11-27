@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { isHostedPreview } from '../data/form-config';
+import { canRequestQuote, isHostedPreview } from '../data/form-config';
 import { englishMessages, messages } from '../data/inquiry';
 import { type Language } from '../data/locales';
 import { site } from '../data/site';
@@ -9,6 +9,7 @@ const { outcome, language = 'fr' } = Astro.props;
 const english = language === 'en';
 const message = (english ? englishMessages : messages)[outcome];
 const success = outcome === 'sent' || outcome === 'preview';
+const quotes = canRequestQuote(import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1');
 ---
 <Base title={english ? 'Message status · Nikolaz Voisson' : 'Suivi du message · Nikolaz Voisson'}
   description={english ? 'Check the status of your message.' : 'Suivre une demande envoyée à Nikolaz Voisson.'}
@@ -19,7 +20,7 @@ const success = outcome === 'sent' || outcome === 'preview';
     <p class="intro-text">{message}</p>
     <div class="actions">
       <a class="button primary" href={english ? '/en/contact/' : '/contact/'}>{english ? 'Back to contact' : 'Retour au contact'}</a>
-      {!english && <a class="button secondary" href="/devis/">Demande de devis</a>}
+      {!english && quotes && <a class="button secondary" href="/devis/">Demande de devis</a>}
       {!isHostedPreview() && <a class="button secondary" href={`mailto:${site.email}`}>{english ? 'Write an email' : 'Écrire par e-mail'}</a>}
     </div>
   </section>
