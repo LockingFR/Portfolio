@@ -102,7 +102,7 @@ h1 > span { color: var(--accent); }
 
 .portrait { justify-self: end; width: min(100%, 400px); padding: 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .portrait-frame { overflow: hidden; border-radius: 6px; background: var(--panel-raised); border-top: 2px solid var(--accent); }
-.portrait img { width: 100%; aspect-ratio: 768 / 816; object-fit: cover; }
+.portrait img { width: 100%; aspect-ratio: 768 / 816; object-fit: cover; object-position: center 42%; }
 .portrait figcaption { display: flex; align-items: center; justify-content: space-between; gap: 9px; flex-wrap: wrap; padding: 6px 5px 0; font-size: .83rem; color: var(--muted); }
 .portrait figcaption a { color: var(--ink); display: inline-flex; align-items: center; min-height: 34px; }
 
@@ -199,7 +199,7 @@ h1 > span { color: var(--accent); }
   .hero { grid-template-columns: 1fr; gap: 30px; padding-bottom: 38px; }
   .hero h1 { font-size: clamp(4.5rem, 16.7vw, 6rem); }
   .portrait { justify-self: start; width: min(100%, 380px); }
-  .portrait img { max-height: 370px; object-position: center 40%; }
+  .portrait img { max-height: 370px; }
   .project-card.featured { grid-template-columns: 1fr; }
   .featured .project-image { margin-top: 0; }
   .contact-layout { grid-template-columns: 1fr; }
