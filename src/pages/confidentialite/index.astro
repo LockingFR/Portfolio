@@ -6,17 +6,20 @@ import { site } from '../../data/site';
   <div class="container">
     <header class="page-intro"><h1>Confidentialité<span>.</span></h1></header>
     <div class="legal-content">
-      <p class="notice">Version de validation. Les durées de conservation et les modalités des prestataires doivent être confirmées avant publication.</p>
-      <h2>Contact et demandes de devis</h2>
-      <p>Nikolaz Voisson traite le nom, l’adresse e-mail et le message pour répondre à la demande. La catégorie de prestation est également nécessaire pour un devis. Sans ces informations, la demande ne peut pas être traitée par le formulaire.</p>
-      <p>Pour un devis, la base légale envisagée est celle des mesures précontractuelles demandées par le visiteur. Pour les autres messages, il s’agit de l’intérêt légitime à répondre aux sollicitations. Dans cet aperçu local, les envois sont simulés et le formulaire ne transmet aucun message à un service de messagerie.</p>
-      <h2>Sécurité des formulaires</h2>
-      <p>En production, Cloudflare Turnstile vérifie la légitimité de la demande. Un prestataire de limitation de débit traite un identifiant dérivé de l’adresse IP, expirant après dix minutes. Le nom, l’e-mail et le message sont destinés à Nikolaz Voisson et au prestataire de messagerie chargé de les transmettre.</p>
+      <p class="notice">Brouillon de publication. Les durées proposées et les modalités des prestataires restent à valider.</p>
+      <h2>À quoi servent vos données&nbsp;?</h2>
+      <p>Nikolaz Voisson, responsable du traitement, utilise le nom, l’adresse e-mail et le message pour répondre à votre demande. La catégorie de prestation est également demandée pour un devis. Ces champs sont nécessaires au traitement. Les demandes reçues par ces formulaires ne sont pas ajoutées automatiquement à une liste de prospection.</p>
+      <p>Pour les devis, la base envisagée est la prise de mesures précontractuelles à la demande du visiteur. Pour les autres messages, il s’agit de l’intérêt légitime à répondre aux sollicitations.</p>
+      <h2>Qui reçoit les données&nbsp;?</h2>
+      <p>Dans la configuration prévue, Vercel héberge le site et exécute le formulaire. Cloudflare Turnstile intervient pour vérifier la soumission. Upstash Redis conserve un compteur associé à un identifiant dérivé de l’adresse IP pendant dix minutes. Resend transmet le nom, l’e-mail, le message et, selon le cas, la prestation à la boîte du responsable du traitement.</p>
+      <p>Les envois sont simulés dans l’aperçu local. Une préproduction configurée utilise une boîte de test distincte. Les régions, conditions de conservation des journaux et éventuelles garanties de transfert hors Espace économique européen seront précisées après validation des prestataires.</p>
+      <h2>Durées de conservation proposées</h2>
+      <p>Pour un message de contact, six mois après le dernier échange. Pour une demande de devis sans contrat, douze mois après le dernier échange. Si un contrat est conclu, les pièces utiles suivent les obligations applicables au contrat et à la comptabilité.</p>
       <h2>Préférence de thème</h2>
-      <p>Le site enregistre la préférence de couleur dans le navigateur lorsque vous la modifiez. Aucun outil de mesure d’audience n’est installé dans cette version.</p>
+      <p>Le navigateur mémorise la préférence de couleur si vous la modifiez. Aucun outil de mesure d’audience n’est installé dans cette version.</p>
       <h2>Vos droits</h2>
-      <p>Selon votre situation, vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, la limitation du traitement, la portabilité ou vous opposer à un traitement fondé sur l’intérêt légitime.</p>
-      <p>Pour exercer vos droits, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez aussi déposer une réclamation auprès de la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+      <p>Selon votre situation, vous pouvez demander l’accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation du traitement. Vous pouvez vous opposer à un traitement fondé sur l’intérêt légitime.</p>
+      <p>Pour exercer vos droits, écrivez à <a href={`mailto:${site.email}`}>{site.email}</a>. Vous pouvez aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
     </div>
   </div>
 </Base>

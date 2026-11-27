@@ -55,8 +55,8 @@ export const projects = [
   },
   {
     slug: 'n8n', name: 'Automatisations n8n', category: 'Workflows',
-    summary: 'Des projets personnels pour orchestrer des tâches avec n8n.',
-    description: 'J’utilise n8n dans mes projets personnels pour concevoir des workflows d’automatisation. Je présente les besoins et les choix de conception en entretien.',
+    summary: 'Un prototype de relais de messagerie avec un registre pour éviter les traitements en double.',
+    description: 'J’ai conçu avec n8n un prototype qui relève des messages, vérifie ceux à relayer et utilise un registre pour éviter de traiter deux fois le même message. Les fichiers de projet comprennent une version de test et le workflow d’initialisation du registre.',
     facts: [],
   },
   {

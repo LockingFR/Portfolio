@@ -1,30 +1,33 @@
 # Nikolaz Voisson · Portfolio et E-DInamic
 
-Portfolio et pages de prestations prérendus avec Astro. La fonction Vercel `api/message.ts` traite le contact et les demandes de devis. Le site utilise des polices et des images servies localement.
+Portfolio et pages de prestations prérendus avec Astro. La fonction Vercel `api/message.ts` traite le contact et les demandes de devis. Les images et les polices sont servies localement.
 
-## Aperçu complet
+## Aperçu et tests
 
 Node.js 24 est requis. Depuis la racine du dépôt, exécuter les commandes suivantes.
 
 ```sh
 npm ci
 npm run check
+npm test
 npm run build:local
 npm run preview
 ```
 
-Ouvrir [l’aperçu local](http://127.0.0.1:4327/). Le serveur écoute sur la boucle locale et les demandes utilisent des résultats simulés. Aucun service externe de formulaire ne reçoit les données saisies. Les redirections et en-têtes chargés par l’aperçu proviennent de `vercel.json`.
+Ouvrir [l’aperçu sur ce poste](http://127.0.0.1:4327/). Le serveur écoute sur la boucle locale et simule les envois. Les redirections et les en-têtes de l’aperçu reprennent `vercel.json`.
 
-`npm run dev` sert les pages pour la mise au point. Pour tester les envois et les redirections, utiliser l’aperçu complet.
+`npm run dev` sert les pages pour la mise au point. Les tests d’envoi simulé et de redirection passent par l’aperçu complet.
 
 ## Contenu et tarifs
 
-Les projets et prestations sont dans `src/data/site.ts`. Les WebP de présentation sont dans `public/media`. La déclaration `pricing` contient le drapeau de publication et les tarifs approuvés par identifiant de prestation. La configuration livrée masque les tarifs.
+Les projets, les prestations et les tarifs sont définis dans `src/data/site.ts`. La configuration livrée ne publie aucun tarif.
 
-## Construction destinée à Vercel
+## Construction et environnements
 
-`npm run build` produit `dist/`. Le fichier `vercel.json` utilise le préréglage générique de Vercel pour servir ces fichiers et la fonction native `api/message.ts`. Il contient les redirections permanentes depuis les anciennes pages de services, de sites et de devis.
+`npm run build` produit `dist/`. Le préréglage générique Vercel sert ces fichiers ainsi que la fonction Node native `api/message.ts`. Garder les variables système Vercel accessibles au build et au runtime. Ne pas positionner `PORTFOLIO_LOCAL` sur Vercel.
 
-Après validation du propriétaire, configurer les variables listées dans `.env.example` sur le projet Vercel. La clé publique Turnstile est utilisée par la compilation. Les paramètres et secrets du service d’envoi, de la vérification Turnstile et de la limitation Redis sont lus côté serveur. L’origine du formulaire et le nom d’hôte Turnstile doivent correspondre à `https://www.nikolazvoisson.com`.
+- **Préproduction autorisée.** Configurer l’origine HTTPS exacte dans `PREVIEW_FORM_ORIGIN` et la boîte de test dans `CONTACT_TEST_TO`. Utiliser des paramètres Turnstile, Redis et Resend dédiés. Le domaine de la préproduction doit figurer dans le widget Turnstile configuré pour cette recette. La fonction refuse les boîtes de production et ajoute `[RECETTE]` au sujet. Les pages sont en `noindex`. Activer également la protection d’accès du déploiement.
+- **Production.** Configurer des valeurs propres à la production. L’origine et le domaine Turnstile attendus sont ceux de `https://www.nikolazvoisson.com`. Les devis restent fermés par défaut. Après confirmation de la reprise d’activité et autorisation du propriétaire, renseigner `EDINAMIC_QUOTES_ENABLED=true` au build et au runtime. `CONTACT_TO` et `CONTACT_FROM` attendent chacun une seule adresse.
+- **Variables.** Voir `.env.example`. Seule la clé publique du widget est utilisée dans le navigateur. Les clés d’API et le sel de limitation de débit restent côté serveur.
 
-Les mentions légales et la politique de confidentialité contiennent des points à confirmer avant publication. Valider les coordonnées professionnelles et de l’hébergeur, les conditions B2C si applicables et les modalités réelles de traitement avec les prestataires. Vérifier ensuite l’envoi depuis le domaine et la réception d’un message de test.
+Les mentions légales et la politique de confidentialité sont des brouillons. Avant de publier, confirmer les coordonnées, la situation d’E-DInamic, les durées et les prestataires, puis vérifier en préproduction l’acceptation chez Resend et l’arrivée des messages de test dans la boîte autorisée.

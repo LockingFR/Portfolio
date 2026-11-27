@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { isHostedPreview } from '../../../data/form-config';
 import { messages } from '../../../data/inquiry';
 import { site } from '../../../data/site';
 
@@ -19,7 +20,7 @@ const success = code === 'sent' || code === 'preview';
     <div class="actions">
       <a class="button primary" href="/contact/">Contact</a>
       <a class="button secondary" href="/devis/">Demande de devis</a>
-      <a class="button secondary" href={`mailto:${site.email}`}>Écrire par e-mail</a>
+      {!isHostedPreview() && <a class="button secondary" href={`mailto:${site.email}`}>Écrire par e-mail</a>}
     </div>
   </section>
 </Base>

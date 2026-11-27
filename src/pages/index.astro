@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectList from '../components/ProjectList.astro';
+import { canRequestQuote } from '../data/form-config';
+
+const quotes = canRequestQuote(import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1');
 ---
 <Base title="Nikolaz Voisson · Développement web et automatisation" description="Nikolaz Voisson conçoit des outils web et des automatisations. Découvrez ses projets personnels, son parcours et les prestations informatiques E-DInamic." path="/">
   <section class="container hero">
@@ -8,7 +11,7 @@ import ProjectList from '../components/ProjectList.astro';
       <p class="eyebrow hero-label"><span></span> Développement · Automatisation</p>
       <h1>Nikolaz<br />Voisson<span>.</span></h1>
       <p class="hero-lead">Je crée des solutions numériques.</p>
-      <p class="hero-description">Je développe des outils web et j’automatise des tâches répétitives. Avec E-DInamic, j’accompagne aussi les entreprises et les particuliers dans leurs projets informatiques.</p>
+      <p class="hero-description">Je développe des outils web et j’automatise des tâches répétitives. E-DInamic présente mes prestations informatiques pour les professionnels.</p>
       <div class="actions">
         <a class="button primary" href="/projets/">Découvrir mes projets</a>
         <a class="button secondary" href="/edinamic/">Mes prestations</a>
@@ -18,7 +21,7 @@ import ProjectList from '../components/ProjectList.astro';
       <div class="portrait-frame">
         <img src="/media/portrait-768.webp" srcset="/media/portrait-384.webp 384w, /media/portrait-768.webp 768w" sizes="(max-width: 700px) min(100vw - 36px, 380px), 380px" width="768" height="1024" alt="Portrait de Nikolaz Voisson" fetchpriority="high" decoding="async" />
       </div>
-      <figcaption><span>Développeur indépendant</span><a href="/about/">Mon parcours</a></figcaption>
+      <figcaption><span>Développement web</span><a href="/about/">Mon parcours</a></figcaption>
     </figure>
   </section>
 
@@ -33,7 +36,7 @@ import ProjectList from '../components/ProjectList.astro';
   <section class="container contact-banner" aria-labelledby="services">
     <p class="eyebrow">Prestations · E-DInamic</p>
     <h2 id="services">Un projet à réaliser&nbsp;?</h2>
-    <p>Création de site, automatisation ou assistance informatique. Décrivez-moi votre besoin pour obtenir un devis.</p>
-    <a class="button primary" href="/devis/">Demander un devis</a>
+    <p>Création de site vitrine, automatisation et assistance informatique autour de Saint-Malo.</p>
+    <a class="button primary" href={quotes ? '/devis/' : '/edinamic/'}>{quotes ? 'Demander un devis' : 'Voir E-DInamic'}</a>
   </section>
 </Base>

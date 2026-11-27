@@ -2,19 +2,35 @@
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
 ---
-<Base title="Parcours · Nikolaz Voisson" description="Découvrez mon parcours, mon expérience à la DGFiP, mon TOEIC et mes projets en développement web, automatisation et informatique." path="/about/">
+<Base title="Parcours · Nikolaz Voisson" description="Parcours de Nikolaz Voisson à la DGFiP de Saint-Malo, formation BTS Gestion de la PME, TOEIC 885/990 et projets informatiques." path="/about/">
   <div class="container editorial">
     <header class="page-intro">
       <p class="eyebrow">Nikolaz Voisson</p>
       <h1>Parcours<span>.</span></h1>
-      <p class="intro-text">Je conçois des outils pour résoudre des problèmes concrets, de la création de sites à l’automatisation de processus.</p>
-      <div class="actions"><a class="button primary" href="/contact/">Me contacter</a><a class="button secondary" href={site.github}>Voir mon GitHub</a></div>
+      <p class="intro-text">J’associe mon expérience de l’accueil et du suivi de dossiers à la création de sites, d’outils web et d’automatisations.</p>
+      <div class="actions"><a class="button primary" href="/contact/">Me contacter pour un recrutement</a><a class="button secondary" href={site.github}>Voir mon GitHub</a></div>
     </header>
-    <section class="feature-list" aria-label="Expérience">
-      <div><h2>Direction générale des Finances publiques</h2><p>J’ai travaillé au service des impôts des particuliers (SIP) de la DGFiP pendant mon alternance. Cette expérience m’a familiarisé avec le fonctionnement d’une administration, le suivi de dossiers et la rigueur attendue dans le traitement de l’information.</p></div>
-      <div><h2>Projets techniques</h2><p>Avec Lanterne et Taskboat, j’explore ce que le navigateur peut faire directement pour lire, transformer et exporter des données. JARVIS Omega et mes workflows n8n me permettent de travailler sur l’orchestration et l’automatisation.</p></div>
-      <div><h2>E-DInamic</h2><p>Avec E-DInamic, je propose de créer ou de refondre des sites web, d’automatiser des tâches répétitives et d’apporter une assistance informatique.</p></div>
-      <div><h2>Anglais professionnel</h2><p>TOEIC&nbsp;: 885 sur 990.</p></div>
+    <section class="feature-list" aria-label="Expérience et formation">
+      <div>
+        <h2>Alternance à la DGFiP</h2>
+        <p><strong>2024–2025 · Service des impôts des particuliers, Saint-Malo.</strong><br />Accueil des contribuables, appui au traitement des dossiers, numérisation et classement des documents.</p>
+      </div>
+      <div>
+        <h2>Service civique à la DGFiP</h2>
+        <p><strong>Novembre 2023 – juillet 2024 · Saint-Malo.</strong><br />Orientation des visiteurs, traitement du courrier et appui administratif.</p>
+      </div>
+      <div>
+        <h2>Formation en gestion et anglais</h2>
+        <p>BTS Gestion de la PME suivi de 2024 à 2026, diplôme non obtenu.<br />TOEIC&nbsp;: 885/990.</p>
+      </div>
+      <div>
+        <h2>Projets informatiques</h2>
+        <p>J’ai travaillé sur le traitement de données dans le navigateur avec Lanterne et Taskboat, sur le suivi de missions avec JARVIS Omega et sur un prototype de relais de messagerie avec n8n. <a href="/projets/">Découvrir les projets</a>.</p>
+      </div>
+      <div>
+        <h2>E-DInamic</h2>
+        <p>E-DInamic regroupe mes prestations de création et de refonte de sites web, d’automatisation et d’assistance informatique. <a href="/edinamic/">Voir les prestations</a>.</p>
+      </div>
     </section>
   </div>
 </Base>

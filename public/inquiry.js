@@ -4,6 +4,7 @@ if (form instanceof HTMLFormElement) {
   const submit = form.querySelector('button[type="submit"]');
   const status = form.querySelector('[data-status]');
   const service = form.querySelector('#service');
+  const widget = form.querySelector('.cf-turnstile');
 
   if (service instanceof HTMLSelectElement && form.hasAttribute('data-quote')) {
     const params = new URLSearchParams(location.search);
@@ -24,6 +25,10 @@ if (form instanceof HTMLFormElement) {
     event.preventDefault();
     if (submit.disabled) return;
     const body = new URLSearchParams(new FormData(form));
+    if (widget && !body.get('cf-turnstile-response')) {
+      annotate('Attendez la fin de la vérification anti-spam, puis réessayez.', true);
+      return;
+    }
     status.textContent = 'Envoi en cours…';
     status.removeAttribute('data-error');
     submit.disabled = true;
@@ -38,9 +43,9 @@ if (form instanceof HTMLFormElement) {
       if (response.ok) form.reset();
       annotate(result.message, !response.ok);
     } catch {
-      annotate('L’envoi n’a pas pu être confirmé. Réessayez ou utilisez l’adresse e-mail indiquée.', true);
+      annotate('L’envoi n’a pas pu être confirmé. Réessayez dans quelques instants.', true);
     } finally {
-      if (form.querySelector('.cf-turnstile') && window.turnstile) window.turnstile.reset();
+      if (widget && window.turnstile) window.turnstile.reset();
       submit.disabled = false;
     }
   });

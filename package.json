@@ -11,7 +11,8 @@
     "build": "astro build",
     "build:local": "node tools/build-local.mjs",
     "preview": "node tools/local.mjs",
-    "check": "astro check"
+    "check": "astro check",
+    "test": "node --test tests/message.test.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/geist": "5.3.0",

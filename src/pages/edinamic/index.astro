@@ -1,13 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { canRequestQuote } from '../../data/form-config';
 import { publishedPrice, services } from '../../data/site';
+
+const quotes = canRequestQuote(import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1');
 ---
-<Base title="E-DInamic · Prestations informatiques par Nikolaz Voisson" description="Création et refonte de sites, automatisation, intégration IA, assistance, montage PC et maintenance. Demandez un devis E-DInamic." path="/edinamic/">
+<Base title="Création et refonte de sites à Saint-Malo · E-DInamic" description="Création et refonte de sites vitrines, automatisation et assistance informatique pour les professionnels de Saint-Malo, Dinard, Cancale et Dinan." path="/edinamic/">
   <header class="container page-intro">
     <p class="eyebrow">Prestations informatiques</p>
     <h1>E-DInamic<span>.</span></h1>
-    <p class="intro-text">Je vous accompagne dans la création de votre site, l’automatisation de vos tâches et la gestion de votre informatique.</p>
-    <a class="button primary" href="/devis/">Demander un devis</a>
+    <p class="intro-text">Création et refonte de sites vitrines, automatisation et assistance informatique pour les professionnels de Saint-Malo, Dinard, Cancale et Dinan.</p>
+    <a class="button primary" href={quotes ? '/devis/' : '#prestations'}>{quotes ? 'Demander un devis' : 'Voir les prestations'}</a>
   </header>
   <section class="container services" aria-labelledby="prestations">
     <h2 id="prestations">Les prestations</h2>
@@ -17,14 +20,18 @@ import { publishedPrice, services } from '../../data/site';
           <h3>{service.name}</h3>
           <p>{service.text}</p>
           {publishedPrice(service.key) && <p class="service-price">{publishedPrice(service.key)}</p>}
-          <a class="text-link" href={`/devis/?service=${service.key}`} aria-label={`Demander un devis pour ${service.name.toLowerCase()}`}>Demander un devis</a>
+          {quotes && <a class="text-link" href={`/devis/?service=${service.key}`} aria-label={`Demander un devis pour ${service.name.toLowerCase()}`}>Demander un devis</a>}
         </article>
       ))}
     </div>
   </section>
   <section class="container contact-banner">
-    <h2>Comment se passe la demande&nbsp;?</h2>
-    <p>Décrivez les outils que vous utilisez, le résultat attendu et votre délai si vous en avez un. Nous échangeons ensuite sur le périmètre, puis vous recevez une proposition adaptée.</p>
-    <a class="button primary" href="/devis/">Décrire mon besoin</a>
+    {quotes ? (
+      <><h2>Comment se passe la demande&nbsp;?</h2>
+        <p>Décrivez les outils que vous utilisez, le résultat attendu et votre délai si vous en avez un. Nous échangeons ensuite sur le périmètre, puis vous recevez une proposition adaptée.</p>
+        <a class="button primary" href="/devis/">Décrire mon besoin</a></>
+    ) : (
+      <><h2>Demandes de devis</h2><p>Les demandes de devis ouvriront à la reprise de l’activité E-DInamic.</p></>
+    )}
   </section>
 </Base>
