@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
 import { canRequestQuote, isHostedPreview, previewFormOrigin } from '../src/data/form-config.ts';
-import { messages } from '../src/data/inquiry.ts';
+import { englishMessages, messages, otherService } from '../src/data/inquiry.ts';
 import { services, site } from '../src/data/site.ts';
 
 type Outcome = keyof typeof messages;
@@ -11,15 +11,18 @@ const limitSeconds = 600;
 const maxRequests = 10;
 let localRate = { count: 0, expires: 0 };
 const serviceNames = new Map(services.map(({ key, name }) => [key, name]));
-serviceNames.set('autre', 'Plusieurs prestations ou autre besoin');
+serviceNames.set('autre', otherService);
 
 function reply(request: Request, outcome: Outcome, status: number, retryAfter?: number) {
+  const english = new URL(request.url).searchParams.get('lang') === 'en';
+  const content = english ? englishMessages : messages;
   const headers = new Headers({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   if (retryAfter) headers.set('Retry-After', String(retryAfter));
   if (request.headers.get('accept')?.includes('application/json')) {
-    return Response.json({ message: messages[outcome] }, { status, headers });
+    return Response.json({ message: content[outcome] }, { status, headers });
   }
-  headers.set('Location', `/contact/suivi/${outcome}/`);
+  const route = english ? '/en/contact/status' : '/contact/suivi';
+  headers.set('Location', `${route}/${outcome}/`);
   return new Response(null, { status: 303, headers });
 }
 

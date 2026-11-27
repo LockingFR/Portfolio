@@ -1,20 +1,23 @@
 ---
 import { isHostedPreview, previewFormOrigin } from '../data/form-config';
+import { otherService } from '../data/inquiry';
 import { services } from '../data/site';
+import type { Language } from '../data/locales';
 
-interface Props { quote?: boolean }
-const { quote = false } = Astro.props;
+interface Props { quote?: boolean; language?: Language }
+const { quote = false, language = 'fr' } = Astro.props;
+const english = language === 'en';
 const local = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim();
 const preview = isHostedPreview();
 const available = local || Boolean(siteKey && (!preview || previewFormOrigin()));
 ---
 {available ? (
-<form class="form" action="/api/message/" method="post" data-inquiry data-quote={quote ? '' : undefined}>
-  <h2>{quote ? 'Votre demande' : 'Votre message'}</h2>
-  <p class="form-note">Tous les champs affichés sont obligatoires.</p>
-  {local && <p class="form-note">Mode aperçu. L’envoi est simulé.</p>}
-  {preview && <p class="form-note">Préproduction. Utilisez uniquement des données fictives.</p>}
+<form class="form" action={english ? '/api/message/?lang=en' : '/api/message/'} method="post" data-inquiry data-language={language} data-quote={quote ? '' : undefined}>
+  <h2>{english ? 'Your message' : quote ? 'Votre demande' : 'Votre message'}</h2>
+  <p class="form-note">{english ? 'All visible fields are required.' : 'Tous les champs affichés sont obligatoires.'}</p>
+  {local && <p class="form-note">{english ? 'Local preview. Sending is simulated.' : 'Mode aperçu. L’envoi est simulé.'}</p>}
+  {preview && <p class="form-note">{english ? 'Staging. Use fictional data only.' : 'Préproduction. Utilisez uniquement des données fictives.'}</p>}
   <input type="hidden" name="kind" value={quote ? 'quote' : 'contact'} />
   {quote && (
     <div class="field">
@@ -22,26 +25,26 @@ const available = local || Boolean(siteKey && (!preview || previewFormOrigin()))
       <select id="service" name="service" required>
         <option value="">Choisir une prestation</option>
         {services.map(({ key, name }) => <option value={key}>{name}</option>)}
-        <option value="autre">Plusieurs prestations ou autre besoin</option>
+        <option value="autre">{otherService}</option>
       </select>
     </div>
   )}
-  <div class="field"><label for="name">Nom</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required /></div>
-  <div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
+  <div class="field"><label for="name">{english ? 'Name' : 'Nom'}</label><input id="name" name="name" autocomplete="name" minlength="2" maxlength="100" required /></div>
+  <div class="field"><label for="email">{english ? 'Email address' : 'Adresse e-mail'}</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required /></div>
   <div class="field">
-    <label for="message">{quote ? 'Décrivez votre besoin' : 'Message'}</label>
+    <label for="message">{english ? 'Message' : quote ? 'Décrivez votre besoin' : 'Message'}</label>
     <textarea id="message" name="message" rows="5" minlength="20" maxlength="3000" aria-describedby="message-note" required></textarea>
-    <small id="message-note">De 20 à 3 000 caractères. Évitez d’inclure des mots de passe ou des données sensibles.</small>
+    <small id="message-note">{english ? '20 to 3,000 characters. Avoid including passwords or sensitive data.' : 'De 20 à 3 000 caractères. Évitez d’inclure des mots de passe ou des données sensibles.'}</small>
   </div>
-  <div hidden aria-hidden="true"><label for="website">Site internet</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
-  <p class="form-note">Nikolaz Voisson utilise ces informations pour répondre à votre demande. <a href="/confidentialite/">Données personnelles et droits</a>.</p>
-  {!local && siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="inquiry" data-theme="auto" data-size="flexible"></div>}
+  <div hidden aria-hidden="true"><label for="website">{english ? 'Website' : 'Site internet'}</label><input id="website" name="website" autocomplete="off" tabindex="-1" /></div>
+  <p class="form-note">{english ? 'Nikolaz Voisson uses this information to reply to your message.' : 'Nikolaz Voisson utilise ces informations pour répondre à votre demande.'} <a href="/confidentialite/">{english ? 'Privacy and data rights (French)' : 'Données personnelles et droits'}</a>.</p>
+  {!local && siteKey && <div class="cf-turnstile" data-sitekey={siteKey} data-action="inquiry" data-theme="auto" data-language={language} data-size="flexible"></div>}
   <p class="form-status" tabindex="-1" role="status" aria-live="polite" data-status></p>
-  <button class="button primary" type="submit">{quote ? 'Envoyer ma demande' : 'Envoyer mon message'}</button>
+  <button class="button primary" type="submit">{english ? 'Send message' : quote ? 'Envoyer ma demande' : 'Envoyer mon message'}</button>
 </form>
 ) : (
-<section class="form" aria-label="Formulaire indisponible">
-  <p>Le formulaire est momentanément indisponible.</p>
+<section class="form" aria-label={english ? 'Form unavailable' : 'Formulaire indisponible'}>
+  <p>{english ? 'The form is temporarily unavailable.' : 'Le formulaire est momentanément indisponible.'}</p>
 </section>
 )}
 {available && !local && siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}

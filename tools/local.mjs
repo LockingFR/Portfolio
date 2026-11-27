@@ -31,7 +31,7 @@ createServer(async (req, res) => {
     const url = new URL(req.url, origin);
     const path = url.pathname;
     if (path === '/api/message/' || path === '/api/message') {
-      const request = new Request(origin + '/api/message/', {
+      const request = new Request(origin + '/api/message/' + url.search, {
         method: req.method,
         headers: req.headers,
         ...(req.method !== 'GET' && req.method !== 'HEAD' && { body: Readable.toWeb(req), duplex: 'half' }),

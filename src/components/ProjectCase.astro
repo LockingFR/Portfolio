@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkflowSketch from './WorkflowSketch.astro';
+import { portfolioPaths, type Language } from '../data/locales';
+import type { Project } from '../data/projects';
+interface Props { project: Project; language?: Language }
+const { project, language = 'fr' } = Astro.props;
+const english = language === 'en';
+const copy = project[language];
+const name = english ? project.englishName ?? project.name : project.name;
+const index = portfolioPaths[language].projects;
+const label = english ? {
+  all: 'All projects', stack: 'Technologies', features: 'What it does', choices: 'Technical decisions',
+  privacy: 'Security and privacy', results: 'Evidence and tests', challenge: 'The problem',
+} : {
+  all: 'Tous les projets', stack: 'Technologies', features: 'Fonctionnalités', choices: 'Choix techniques',
+  privacy: 'Sécurité et confidentialité', results: 'Résultats et tests', challenge: 'Le problème',
+};
+---
+<Base title={`${name} · Nikolaz Voisson`} description={copy.summary} path={`${index}${project.slug}/`}>
+  <article class:list={['container', 'case-study-v2', { 'case-flagship': project.slug === 'jarvis-omega' }]}>
+    <header class="page-intro case-intro">
+      <a class="text-link back-link" href={index}>{label.all}</a>
+      <p class="eyebrow">{copy.category}</p>
+      <h1>{name}<span>.</span></h1>
+      <p class="intro-text">{copy.summary}</p>
+      <p class="case-status">{copy.status}</p>
+      {project.links && (
+        <div class="actions">
+          {project.links.map((link, index) => <a class:list={['button', index === 0 ? 'primary' : 'secondary']} href={link.href}>{link.label[language]}</a>)}
+        </div>
+      )}
+    </header>
+    {project.image ? (
+      <figure class="case-image">
+        <img src={`/media/${project.image}-900.webp`}
+          srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
+          sizes="(max-width: 980px) calc(100vw - 48px), 960px" alt={copy.alt} width="900" height="535" decoding="async" />
+        <figcaption>{copy.caption}</figcaption>
+      </figure>
+    ) : <WorkflowSketch language={language} />}
+    <div class="case-body">
+      <div class="case-article">
+        <section><h2>{label.challenge}</h2><p>{copy.challenge}</p></section>
+        <section><h2>{label.features}</h2><ul>{copy.features.map((feature) => <li>{feature}</li>)}</ul></section>
+        <section><h2>{label.choices}</h2><p>{copy.choices}</p></section>
+        <section><h2>{label.privacy}</h2><p>{copy.privacy}</p></section>
+      </div>
+      <aside class="case-side">
+        <section>
+          <h2>{label.stack}</h2>
+          <ul class="tag-list">{project.stack.map((technology) => <li>{technology}</li>)}</ul>
+        </section>
+        <section>
+          <h2>{label.results}</h2>
+          <ul>{copy.results.map((result) => <li>{result}</li>)}</ul>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Base>

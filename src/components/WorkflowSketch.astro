@@ -1,0 +1,14 @@
+---
+import type { Language } from '../data/locales';
+const { language = 'fr' } = Astro.props as { language?: Language };
+const english = language === 'en';
+const nodes = english
+  ? [['Input', 'Receive'], ['Rules', 'Check'], ['Registry', 'Deduplicate'], ['Output', 'Forward']]
+  : [['Entrée', 'Recevoir'], ['Règles', 'Vérifier'], ['Registre', 'Dédoublonner'], ['Sortie', 'Relayer']];
+---
+<div class="workflow-visual">
+  <p class="eyebrow">{english ? 'Workflow diagram' : 'Schéma du workflow'}</p>
+  <ol class="workflow-nodes">
+    {nodes.map(([label, step]) => <li><small>{label}</small><strong>{step}</strong></li>)}
+  </ol>
+</div>

@@ -1,7 +1,9 @@
 ---
 import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
 import '../styles/site.css';
-import { navigation, site } from '../data/site';
+import '../styles/v2.css';
+import { site } from '../data/site';
+import { alternatePaths, portfolioPaths } from '../data/locales';
 
 interface Props {
   title: string;
@@ -11,12 +13,22 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, path, image = '/media/partage.jpg', noindex = false } = Astro.props;
+const language = path.startsWith('/en/') ? 'en' : 'fr';
+const english = language === 'en';
+const paths = portfolioPaths[language];
+const alternates = alternatePaths(path);
 const canonical = new URL(path, site.origin);
 const isPreview = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1' || process.env.VERCEL_ENV === 'preview';
+const navigation = [
+  { href: paths.projects, label: english ? 'Projects' : 'Projets' },
+  { href: '/edinamic/', label: 'E-DInamic' },
+  { href: paths.about, label: english ? 'Background' : 'Parcours' },
+  { href: paths.contact, label: 'Contact' },
+];
 const active = (href: string) => path.startsWith(href) || (href === '/contact/' && path.startsWith('/devis/'));
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,47 +37,58 @@ const active = (href: string) => path.startsWith(href) || (href === '/contact/' 
     <meta name="description" content={description} />
     <meta name="robots" content={noindex || isPreview ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonical.href} />
+    {alternates && (
+      <>
+        <link rel="alternate" hreflang="fr" href={new URL(alternates.fr, site.origin).href} />
+        <link rel="alternate" hreflang="en" href={new URL(alternates.en, site.origin).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL(alternates.fr, site.origin).href} />
+      </>
+    )}
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" href="/media/favicon.png" type="image/png" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={english ? 'en_GB' : 'fr_FR'} />
+    {alternates && <meta property="og:locale:alternate" content={english ? 'fr_FR' : 'en_GB'} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, site.origin).href} />
-    <meta property="og:image:alt" content={image === '/media/partage.jpg' ? 'Nikolaz Voisson, développement et automatisation' : title} />
+    <meta property="og:image:alt" content={image === '/media/partage.jpg' ? site.name : title} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline src="/theme.js"></script>
   </head>
   <body>
-    <a class="skip" href="#contenu">Aller au contenu</a>
+    <a class="skip" href="#contenu">{english ? 'Skip to content' : 'Aller au contenu'}</a>
     <header class="site-header">
       <div class="container masthead">
-        <a class="brand" href="/" aria-label="Nikolaz Voisson, accueil">
+        <a class="brand" href={paths.home} aria-label={english ? 'Nikolaz Voisson, home' : 'Nikolaz Voisson, accueil'}>
           <span aria-hidden="true" class="monogram">NV<span>.</span></span>
           <span class="brand-name">Nikolaz Voisson</span>
         </a>
-        <nav class="navigation" aria-label="Navigation principale">
+        <nav class="navigation" aria-label={english ? 'Main navigation' : 'Navigation principale'}>
           {navigation.map(({href, label}) => <a href={href} aria-current={active(href) ? (path === href ? 'page' : 'location') : undefined}>{label}</a>)}
         </nav>
-        <button type="button" class="theme-button" aria-label="Mode clair" aria-pressed="false" data-theme-toggle hidden>
-          <span class="theme-symbol" aria-hidden="true"></span>
-        </button>
+        <div class="header-tools">
+          <a class="language-link" href={english ? alternates?.fr ?? '/' : alternates?.en ?? '/en/'} lang={english ? 'fr' : 'en'} hreflang={english ? 'fr' : 'en'} aria-label={english ? 'Français' : 'English'}>{english ? 'FR' : 'EN'}</a>
+          <button type="button" class="theme-button" aria-label={english ? 'Light mode' : 'Mode clair'} aria-pressed="false" data-theme-toggle hidden>
+            <span class="theme-symbol" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
     </header>
     <main id="contenu" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="container footer-content">
-        <a class="brand" href="/" aria-label="Nikolaz Voisson, accueil">
+        <a class="brand" href={paths.home} aria-label={english ? 'Nikolaz Voisson, home' : 'Nikolaz Voisson, accueil'}>
           <span aria-hidden="true" class="monogram">NV<span>.</span></span>
           <span>Nikolaz Voisson</span>
         </a>
-        <nav aria-label="Liens de pied de page">
+        <nav aria-label={english ? 'Footer links' : 'Liens de pied de page'}>
           <a href={site.github}>GitHub</a>
           <a href={site.linkedin}>LinkedIn</a>
-          <a href="/legal/">Mentions légales</a>
-          <a href="/confidentialite/">Confidentialité</a>
+          <a href="/legal/">{english ? 'Legal notice (French)' : 'Mentions légales'}</a>
+          <a href="/confidentialite/">{english ? 'Privacy (French)' : 'Confidentialité'}</a>
         </nav>
       </div>
     </footer>

@@ -1,26 +1,13 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import { isHostedPreview } from '../../../data/form-config';
+import ResponsePage from '../../../components/ResponsePage.astro';
 import { messages } from '../../../data/inquiry';
-import { site } from '../../../data/site';
 
 export function getStaticPaths() {
   const local = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1';
-  return Object.entries(messages)
-    .filter(([code]) => code !== 'preview' || local)
-    .map(([code, message]) => ({ params: { etat: code }, props: { code, message } }));
+  return (Object.keys(messages) as (keyof typeof messages)[])
+    .filter((outcome) => local || outcome !== 'preview')
+    .map((outcome) => ({ params: { etat: outcome }, props: { outcome } }));
 }
-const { code, message } = Astro.props;
-const success = code === 'sent' || code === 'preview';
+const { outcome } = Astro.props;
 ---
-<Base title="Suivi du message · Nikolaz Voisson" description="État de votre demande auprès de Nikolaz Voisson." path={`/contact/suivi/${code}/`} noindex>
-  <section class="container page-intro error-page">
-    <h1>{success ? 'Confirmation' : 'Suivi du message'}<span>.</span></h1>
-    <p class="intro-text">{message}</p>
-    <div class="actions">
-      <a class="button primary" href="/contact/">Contact</a>
-      <a class="button secondary" href="/devis/">Demande de devis</a>
-      {!isHostedPreview() && <a class="button secondary" href={`mailto:${site.email}`}>Écrire par e-mail</a>}
-    </div>
-  </section>
-</Base>
+<ResponsePage outcome={outcome} />

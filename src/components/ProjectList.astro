@@ -1,27 +1,32 @@
 ---
-import { projects } from '../data/site';
-interface Props { preview?: boolean }
-const { preview = false } = Astro.props;
+import WorkflowSketch from './WorkflowSketch.astro';
+import { projects } from '../data/projects';
+import { portfolioPaths, type Language } from '../data/locales';
+interface Props { preview?: boolean; language?: Language }
+const { preview = false, language = 'fr' } = Astro.props;
 const shown = preview ? projects.slice(0, 3) : projects;
 ---
 <div class="project-grid">
-  {shown.map((project, index) => (
-    <article class:list={['project-card', project.image, { featured: index === 0 }]}>
-      <div class="project-info">
-        <p class="eyebrow">{project.category}</p>
-        <h3><a href={`/projets/${project.slug}/`}>{project.name}</a></h3>
-        <p>{project.summary}</p>
-      </div>
-      {project.image && (
-        <div class="project-image">
-          <img
-            src={`/media/${project.image}-900.webp`}
-            srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
-            sizes="(max-width: 700px) calc(100vw - 68px), 570px"
-            width="900" height="535" alt={project.alt} loading="lazy" decoding="async"
-          />
+  {shown.map((project, index) => {
+    const copy = project[language];
+    const name = language === 'en' ? project.englishName ?? project.name : project.name;
+    return (
+      <article class:list={['project-card', project.image, { featured: index === 0 }]}>
+        <div class="project-info">
+          <p class="eyebrow">{copy.category}</p>
+          <h3><a href={`${portfolioPaths[language].projects}${project.slug}/`}>{name}</a></h3>
+          <p class="project-summary">{copy.summary}</p>
+          <p class="project-status">{copy.status}</p>
         </div>
-      )}
-    </article>
-  ))}
+        {project.image ? (
+          <div class="project-image">
+            <img src={`/media/${project.image}-900.webp`}
+              srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
+              sizes="(max-width: 700px) calc(100vw - 68px), 570px" width="900" height="535"
+              alt={copy.alt} loading="lazy" decoding="async" />
+          </div>
+        ) : <WorkflowSketch language={language} />}
+      </article>
+    );
+  })}
 </div>

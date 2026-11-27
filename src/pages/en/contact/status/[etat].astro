@@ -1,0 +1,13 @@
+---
+import ResponsePage from '../../../../components/ResponsePage.astro';
+import { englishMessages } from '../../../../data/inquiry';
+
+export function getStaticPaths() {
+  const local = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1';
+  return (Object.keys(englishMessages) as (keyof typeof englishMessages)[])
+    .filter((outcome) => local || outcome !== 'preview')
+    .map((outcome) => ({ params: { etat: outcome }, props: { outcome } }));
+}
+const { outcome } = Astro.props;
+---
+<ResponsePage outcome={outcome} language="en" />

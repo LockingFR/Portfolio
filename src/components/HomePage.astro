@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from './ProjectList.astro';
+import { site } from '../data/site';
+import { portfolioPaths, type Language } from '../data/locales';
+import { canRequestQuote } from '../data/form-config';
+const { language = 'fr' } = Astro.props as { language?: Language };
+const english = language === 'en';
+const paths = portfolioPaths[language];
+const quotes = canRequestQuote(import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1');
+const specialty = english ? 'Web development, automation and AI' : 'Développement web, automatisation et IA';
+const intro = english
+  ? 'I build websites and tools that make everyday tasks easier, from processing data in the browser to tracking work delegated to agents.'
+  : 'Je crée des sites et des outils qui simplifient le travail quotidien, du traitement de données dans le navigateur au suivi de tâches confiées à des agents.';
+---
+<Base title={`${site.name} · ${specialty}`} description={`${specialty}. ${intro}`} path={paths.home}>
+  <section class="container home-hero">
+    <p class="eyebrow home-location"><span aria-hidden="true"></span>{english ? 'Saint-Malo, France · Remote' : 'Saint-Malo et alentours · À distance'}</p>
+    <h1>Nikolaz<br />Voisson<span>.</span></h1>
+    <p class="home-specialty">{specialty}<span aria-hidden="true">.</span></p>
+    <p class="home-intro">{intro}</p>
+    <div class="actions home-actions">
+      <a class="button primary" href={paths.projects}>{english ? 'Explore my projects' : 'Voir mes projets'}</a>
+      <a class="button secondary" href={english ? paths.contact : '/edinamic/'}>{english ? 'Discuss a project' : 'Discuter d’un projet'}</a>
+    </div>
+    <nav class="hero-links" aria-label={english ? 'Professional profiles' : 'Profils professionnels'}>
+      <a href={paths.about}>{english ? 'My background' : 'Mon parcours'}</a>
+      <a href={site.github}>GitHub</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </nav>
+    <figure class="portrait home-portrait">
+      <div class="portrait-frame">
+        <img src="/media/portrait-768.webp" srcset="/media/portrait-384.webp 384w, /media/portrait-768.webp 768w"
+          sizes="(max-width: 700px) 120px, 400px" width="768" height="1024"
+          alt={english ? 'Portrait of Nikolaz Voisson' : 'Portrait de Nikolaz Voisson'} fetchpriority="high" decoding="async" />
+      </div>
+    </figure>
+  </section>
+  <dl class="container profile-facts">
+    <div><dt>{english ? 'Experience' : 'Expérience'}</dt><dd><a href={paths.about}>DGFiP</a></dd></div>
+    <div><dt>{english ? 'Technologies' : 'Technologies'}</dt><dd>Astro · TypeScript · n8n</dd></div>
+    <div><dt>TOEIC</dt><dd>885/990</dd></div>
+  </dl>
+
+  <section class="container home-projects" aria-labelledby="projets">
+    <div class="section-heading">
+      <div><p class="eyebrow">{english ? 'Personal portfolio' : 'Portfolio personnel'}</p><h2 id="projets">{english ? 'Selected work' : 'Projets choisis'}</h2></div>
+      <a class="text-link" href={paths.projects}>{english ? 'All projects' : 'Tous les projets'}</a>
+    </div>
+    <ProjectList preview language={language} />
+  </section>
+
+  <section class="container contact-banner closing-banner" aria-labelledby="services">
+    <div>
+      <p class="eyebrow">{english ? 'Working together' : 'Prestations · E-DInamic'}</p>
+      <h2 id="services">{english ? 'Have a project in mind?' : 'Parlons de votre projet.'}</h2>
+      <p>{english ? 'Get in touch to discuss a website, an automation or a role on your team.' : 'Création de site, automatisation et intégration IA autour de Saint-Malo ou à distance.'}</p>
+    </div>
+    <a class="button primary" href={english ? paths.contact : quotes ? '/devis/' : '/edinamic/'}>{english ? 'Get in touch' : quotes ? 'Demander un devis' : 'Découvrir E-DInamic'}</a>
+  </section>
+</Base>

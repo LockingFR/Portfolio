@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { portfolioPaths, type Language } from '../data/locales';
+import { site } from '../data/site';
+const { language = 'fr' } = Astro.props as { language?: Language };
+const english = language === 'en';
+const paths = portfolioPaths[language];
+const intro = english
+  ? 'Experience in public-facing administration and a portfolio of web, automation and AI projects.'
+  : 'Une expérience de l’accueil et du suivi de dossiers, complétée par des projets web, d’automatisation et d’IA.';
+const timeline = english ? [
+  { date: '2024–2026', title: 'BTS studies in SME management', description: 'Studied business administration. The qualification was not awarded.' },
+  { date: '2024–2025', title: 'Apprenticeship · DGFiP, Saint-Malo', description: 'Helped taxpayers at the personal tax office, supported case processing and digitised and filed documents.' },
+  { date: 'November 2023 – July 2024', title: 'Civic service · DGFiP, Saint-Malo', description: 'Directed visitors, processed correspondence and provided administrative support.' },
+] : [
+  { date: '2024–2026', title: 'BTS Gestion de la PME', description: 'Formation suivie en gestion et administration de PME. Diplôme non obtenu.' },
+  { date: '2024–2025', title: 'Alternance · DGFiP, Saint-Malo', description: 'Accueil au Service des impôts des particuliers, appui au traitement des dossiers, numérisation et classement des documents.' },
+  { date: 'Novembre 2023 – juillet 2024', title: 'Service civique · DGFiP, Saint-Malo', description: 'Orientation des visiteurs, traitement du courrier et appui administratif.' },
+];
+const skills = english ? [
+  { title: 'Web development', copy: 'Astro and TypeScript for this site, browser-based data processing for', project: 'Lanterne', slug: 'lanterne' },
+  { title: 'Workflow automation', copy: 'Rules, mail relay and duplicate prevention in', project: 'n8n', slug: 'n8n' },
+  { title: 'AI and interface prototyping', copy: 'Local models, mission tracking and human approval flows with', project: 'JARVIS Omega', slug: 'jarvis-omega' },
+] : [
+  { title: 'Développement web', copy: 'Astro et TypeScript pour ce site, traitement de données dans le navigateur pour', project: 'Lanterne', slug: 'lanterne' },
+  { title: 'Automatisation de workflows', copy: 'Règles de traitement, relais de messagerie et dédoublonnage avec', project: 'n8n', slug: 'n8n' },
+  { title: 'IA et prototypage d’interfaces', copy: 'Modèles locaux, suivi de missions et parcours de validation humaine avec', project: 'JARVIS Omega', slug: 'jarvis-omega' },
+];
+---
+<Base title={english ? 'Background and skills · Nikolaz Voisson' : 'Parcours et compétences · Nikolaz Voisson'} description={intro} path={paths.about}>
+  <div class="container editorial">
+    <header class="page-intro">
+      <p class="eyebrow">Nikolaz Voisson</p>
+      <h1>{english ? 'Background' : 'Parcours'}<span>.</span></h1>
+      <div class="profile-lead">
+        <p class="intro-text">{intro}</p>
+        <div class="english-score"><p class="eyebrow">{english ? 'English' : 'Anglais'}</p><p>TOEIC 885/990</p></div>
+      </div>
+      <div class="actions">
+        <a class="button primary" href={paths.contact}>{english ? 'Contact me about a role' : 'Me contacter pour un recrutement'}</a>
+        <a class="button secondary" href={site.github}>GitHub</a>
+        <a class="button secondary" href={site.linkedin}>LinkedIn</a>
+      </div>
+    </header>
+    <section aria-labelledby="chronologie">
+      <h2 id="chronologie">{english ? 'Experience and education' : 'Expérience et formation'}</h2>
+      <ol class="timeline">
+        {timeline.map(({ date, title, description }) => <li><p class="eyebrow">{date}</p><h3>{title}</h3><p>{description}</p></li>)}
+      </ol>
+    </section>
+    <section class="profile-section" aria-labelledby="competences">
+      <h2 id="competences">{english ? 'Technical skills' : 'Compétences techniques'}</h2>
+      <dl class="feature-list">
+        {skills.map(({ title, copy, project, slug }) => (
+          <div><dt>{title}</dt><dd>{copy} <a href={`${paths.projects}${slug}/`}>{project}</a>.</dd></div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

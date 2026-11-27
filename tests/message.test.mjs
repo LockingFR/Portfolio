@@ -52,8 +52,8 @@ after(() => {
   globalThis.fetch = originalFetch;
 });
 
-function submit({ origin = production, headers = {}, fields = {}, raw } = {}) {
-  const request = new Request(origin + '/api/message/', {
+function submit({ origin = production, headers = {}, fields = {}, raw, english = false } = {}) {
+  const request = new Request(origin + '/api/message/' + (english ? '?lang=en' : ''), {
     method: 'POST',
     headers: {
       origin, accept: 'application/json', 'x-vercel-forwarded-for': '192.0.2.12',
@@ -218,5 +218,23 @@ test('local simulation returns a success page without calling external providers
 test('a local flag cannot bypass hosted production checks', async () => {
   setEnv({ PORTFOLIO_LOCAL: '1', EDINAMIC_QUOTES_ENABLED: 'false' });
   assert.equal((await submit()).status, 503);
+  assert.deepEqual(observed(), []);
+});
+
+test('the other service is accepted without inventing a selected category', async () => {
+  assert.equal((await submit({ fields: { service: 'autre' } })).status, 200);
+  assert.match(JSON.parse(calls[2].options.body).text, /Autre \/ Je ne sais pas encore/);
+});
+
+test('English contact receives localized confirmation and errors', async () => {
+  setEnv({ VERCEL: undefined, VERCEL_ENV: undefined, PORTFOLIO_LOCAL: '1' });
+  const contact = { kind: 'contact' };
+  const json = await submit({ origin: local, english: true, fields: contact });
+  assert.match((await json.json()).message, /No email was sent/);
+  const html = await submit({ origin: local, english: true, fields: contact, headers: { accept: 'text/html' } });
+  assert.equal(html.headers.get('location'), '/en/contact/status/preview/');
+  const bad = await submit({ origin: local, english: true, fields: { ...contact, email: 'invalid' } });
+  assert.equal(bad.status, 422);
+  assert.match((await bad.json()).message, /Check the required fields/);
   assert.deepEqual(observed(), []);
 });
