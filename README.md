@@ -1,106 +1,30 @@
-# Site Web Nikolaz Voisson - Services Informatiques
+# Nikolaz Voisson · Portfolio et E-DInamic
 
-Ce site web présente les services de réparation d'ordinateurs et de montage PC proposés par Nikolaz Voisson.
+Portfolio et pages de prestations prérendus avec Astro. La fonction Vercel `api/message.ts` traite le contact et les demandes de devis. Le site utilise des polices et des images servies localement.
 
-## Technologies Utilisées
+## Aperçu complet
 
-- Next.js 14
-- React 18
-- TypeScript
-- Tailwind CSS
-- @tailwindcss/forms
+Node.js 24 est requis. Depuis la racine du dépôt, exécuter les commandes suivantes.
 
-## Prérequis
-
-- Node.js 18.17 ou version supérieure
-- npm ou yarn
-
-## Installation
-
-1. Clonez le dépôt :
-```bash
-git clone https://github.com/votre-username/nikolazvoisson.com.git
-cd nikolazvoisson.com
+```sh
+npm ci
+npm run check
+npm run build:local
+npm run preview
 ```
 
-2. Installez les dépendances :
-```bash
-npm install
-# ou
-yarn install
-```
+Ouvrir [l’aperçu local](http://127.0.0.1:4327/). Le serveur écoute sur la boucle locale et les demandes utilisent des résultats simulés. Aucun service externe de formulaire ne reçoit les données saisies. Les redirections et en-têtes chargés par l’aperçu proviennent de `vercel.json`.
 
-3. Créez un fichier `.env.local` à la racine du projet et ajoutez les variables d'environnement nécessaires :
-```
-NEXT_PUBLIC_CONTACT_EMAIL=contact@nikolazvoisson.com
-```
+`npm run dev` sert les pages pour la mise au point. Pour tester les envois et les redirections, utiliser l’aperçu complet.
 
-## Développement
+## Contenu et tarifs
 
-Pour lancer le serveur de développement :
+Les projets et prestations sont dans `src/data/site.ts`. Les WebP de présentation sont dans `public/media`. La déclaration `pricing` contient le drapeau de publication et les tarifs approuvés par identifiant de prestation. La configuration livrée masque les tarifs.
 
-```bash
-npm run dev
-# ou
-yarn dev
-```
+## Construction destinée à Vercel
 
-Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur pour voir le résultat.
+`npm run build` produit `dist/`. Le fichier `vercel.json` utilise le préréglage générique de Vercel pour servir ces fichiers et la fonction native `api/message.ts`. Il contient les redirections permanentes depuis les anciennes pages de services, de sites et de devis.
 
-## Production
+Après validation du propriétaire, configurer les variables listées dans `.env.example` sur le projet Vercel. La clé publique Turnstile est utilisée par la compilation. Les paramètres et secrets du service d’envoi, de la vérification Turnstile et de la limitation Redis sont lus côté serveur. L’origine du formulaire et le nom d’hôte Turnstile doivent correspondre à `https://www.nikolazvoisson.com`.
 
-Pour construire l'application pour la production :
-
-```bash
-npm run build
-# ou
-yarn build
-```
-
-Puis pour démarrer le serveur de production :
-
-```bash
-npm run start
-# ou
-yarn start
-```
-
-## Structure du Projet
-
-```
-nikolazvoisson.com/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx            # Page d'accueil
-│   │   ├── about/
-│   │   │   └── page.tsx        # Page À propos
-│   │   ├── services/
-│   │   │   └── page.tsx        # Page Services & Tarifs
-│   │   ├── contact/
-│   │   │   └── page.tsx        # Page Contact
-│   │   ├── layout.tsx          # Layout principal
-│   │   └── globals.css         # Styles globaux
-│   └── components/             # Composants réutilisables
-├── public/                     # Fichiers statiques
-├── tailwind.config.js         # Configuration Tailwind
-└── package.json               # Dépendances et scripts
-```
-
-## Personnalisation
-
-1. Modifiez les informations de contact dans `src/app/contact/page.tsx`
-2. Ajustez les tarifs dans `src/app/services/page.tsx`
-3. Mettez à jour le contenu de la page À propos dans `src/app/about/page.tsx`
-4. Personnalisez les couleurs dans `tailwind.config.js`
-
-## Déploiement
-
-Le site peut être déployé sur Vercel, Netlify ou tout autre hébergeur compatible avec Next.js.
-
-Pour déployer sur Vercel :
-
-1. Créez un compte sur [Vercel](https://vercel.com)
-2. Connectez votre dépôt GitHub
-3. Importez le projet
-4. Configurez les variables d'environnement
-5. Déployez ! 
+Les mentions légales et la politique de confidentialité contiennent des points à confirmer avant publication. Valider les coordonnées professionnelles et de l’hébergeur, les conditions B2C si applicables et les modalités réelles de traitement avec les prestataires. Vérifier ensuite l’envoi depuis le domaine et la réception d’un message de test.

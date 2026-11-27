@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Inquiry from '../../components/Inquiry.astro';
+import { site } from '../../data/site';
+---
+<Base title="Contact · Nikolaz Voisson" description="Contactez Nikolaz Voisson pour un recrutement, une collaboration ou une question sur ses projets." path="/contact/">
+  <header class="container page-intro">
+    <p class="eyebrow">Échanger</p>
+    <h1>Contact<span>.</span></h1>
+    <p class="intro-text">Pour un recrutement, une collaboration ou une question sur un projet, écrivez-moi ici.</p>
+  </header>
+  <div class="container contact-layout">
+    <aside class="contact-aside">
+      <h2>Par e-mail</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p>Vous souhaitez une prestation E-DInamic&nbsp;?</p>
+      <a class="text-link" href="/devis/">Faire une demande de devis</a>
+    </aside>
+    <Inquiry />
+  </div>
+</Base>

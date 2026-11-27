@@ -1,34 +1,28 @@
 {
-  "name": "website",
-  "version": "0.1.0",
+  "name": "nikolaz-voisson-portfolio",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+  "type": "module",
+  "engines": {
+    "node": "24.x"
   },
-  "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@heroicons/react": "^2.2.0",
-    "@tailwindcss/forms": "^0.5.10",
-    "framer-motion": "^12.12.1",
-    "next": "14.1.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-hook-form": "^7.56.4",
-    "react-icons": "^5.5.0",
-    "react-intersection-observer": "^9.16.0"
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "build:local": "node tools/build-local.mjs",
+    "preview": "node tools/local.mjs",
+    "check": "astro check"
   },
   "devDependencies": {
-    "@types/node": "^20.11.19",
-    "@types/react": "^18.2.57",
-    "@types/react-dom": "^18.2.19",
-    "autoprefixer": "^10.4.17",
-    "eslint": "^8.56.0",
-    "eslint-config-next": "14.1.0",
-    "postcss": "^8.4.35",
-    "tailwindcss": "^3.4.1",
-    "typescript": "^5.3.3"
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "astro": "7.4.13",
+    "@astrojs/check": "0.9.12",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "anymatch": {
+      "picomatch": "2.3.2"
+    }
   }
 }

@@ -1,0 +1,27 @@
+---
+import { projects } from '../data/site';
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+const shown = preview ? projects.slice(0, 3) : projects;
+---
+<div class="project-grid">
+  {shown.map((project, index) => (
+    <article class:list={['project-card', project.image, { featured: index === 0 }]}>
+      <div class="project-info">
+        <p class="eyebrow">{project.category}</p>
+        <h3><a href={`/projets/${project.slug}/`}>{project.name}</a></h3>
+        <p>{project.summary}</p>
+      </div>
+      {project.image && (
+        <div class="project-image">
+          <img
+            src={`/media/${project.image}-900.webp`}
+            srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
+            sizes="(max-width: 700px) calc(100vw - 68px), 570px"
+            width="900" height="535" alt={project.alt} loading="lazy" decoding="async"
+          />
+        </div>
+      )}
+    </article>
+  ))}
+</div>

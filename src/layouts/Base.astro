@@ -1,0 +1,73 @@
+---
+import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '../styles/site.css';
+import { navigation, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  noindex?: boolean;
+}
+const { title, description, path, image = '/media/partage.jpg', noindex = false } = Astro.props;
+const canonical = new URL(path, site.origin);
+const isPreview = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1' || process.env.VERCEL_ENV === 'preview';
+const active = (href: string) => path.startsWith(href) || (href === '/contact/' && path.startsWith('/devis/'));
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex || isPreview ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" href="/media/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, site.origin).href} />
+    <meta property="og:image:alt" content={image === '/media/partage.jpg' ? 'Nikolaz Voisson, développement et automatisation' : title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="container masthead">
+        <a class="brand" href="/" aria-label="Nikolaz Voisson, accueil">
+          <span aria-hidden="true" class="monogram">NV<span>.</span></span>
+          <span class="brand-name">Nikolaz Voisson</span>
+        </a>
+        <nav class="navigation" aria-label="Navigation principale">
+          {navigation.map(({href, label}) => <a href={href} aria-current={active(href) ? (path === href ? 'page' : 'location') : undefined}>{label}</a>)}
+        </nav>
+        <button type="button" class="theme-button" aria-label="Mode clair" aria-pressed="false" data-theme-toggle hidden>
+          <span class="theme-symbol" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <a class="brand" href="/" aria-label="Nikolaz Voisson, accueil">
+          <span aria-hidden="true" class="monogram">NV<span>.</span></span>
+          <span>Nikolaz Voisson</span>
+        </a>
+        <nav aria-label="Liens de pied de page">
+          <a href={site.github}>GitHub</a>
+          <a href={site.linkedin}>LinkedIn</a>
+          <a href="/legal/">Mentions légales</a>
+          <a href="/confidentialite/">Confidentialité</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Base title={`${project.name} · Nikolaz Voisson`} description={project.summary} path={`/projets/${project.slug}/`}>
+  <article class="container case-study">
+    <header class="page-intro">
+      <a class="text-link back-link" href="/projets/">Tous les projets</a>
+      <p class="eyebrow">{project.category}</p>
+      <h1>{project.name}<span>.</span></h1>
+      <p class="intro-text">{project.description}</p>
+      {project.links && (
+        <div class="actions">
+          {project.links.map((link, index) => <a class:list={['button', index === 0 ? 'primary' : 'secondary']} href={link.href}>{link.label}</a>)}
+        </div>
+      )}
+    </header>
+    {project.image && (
+      <figure class="case-image">
+        <img src={`/media/${project.image}-900.webp`} srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
+          sizes="(max-width: 980px) calc(100vw - 48px), 940px" alt={project.alt} width="900" height="535" decoding="async" />
+        <figcaption>{project.caption}</figcaption>
+      </figure>
+    )}
+    {project.facts.length > 0 && (
+      <section class="case-details" aria-labelledby="details">
+        <h2 id="details">Le projet en pratique</h2>
+        <dl class="feature-list">
+          {project.facts.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </section>
+    )}
+  </article>
+</Base>

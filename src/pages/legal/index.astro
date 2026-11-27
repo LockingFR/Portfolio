@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+<Base title="Mentions légales · Nikolaz Voisson" description="Informations sur l’édition du site de Nikolaz Voisson et sur son hébergement." path="/legal/">
+  <div class="container">
+    <header class="page-intro"><h1>Mentions légales<span>.</span></h1></header>
+    <div class="legal-content">
+      <p class="notice">Version de validation. Les informations professionnelles doivent être complétées avant publication.</p>
+      <h2>Édition</h2>
+      <p>Éditeur et directeur de la publication&nbsp;: Nikolaz Voisson, entrepreneur individuel (EI), sous le nom commercial E-DInamic.</p>
+      <p>Contact professionnel&nbsp;: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p>SIREN&nbsp;: 933&nbsp;152&nbsp;886.</p>
+      <h2>Hébergement</h2>
+      <p>Hébergeur du site public&nbsp;: Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis.</p>
+      <h2>Données personnelles</h2>
+      <p>Les modalités de traitement des données et d’exercice des droits sont détaillées dans la <a href="/confidentialite/">politique de confidentialité</a>.</p>
+    </div>
+  </div>
+</Base>
