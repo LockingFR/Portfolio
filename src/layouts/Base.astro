@@ -28,6 +28,7 @@ const navigation = [
   { href: paths.contact, label: 'Contact' },
 ];
 const active = (href: string) => path.startsWith(href) || (href === '/contact/' && path.startsWith('/devis/'));
+const homeLabel = english ? 'NV Nikolaz Voisson, home' : 'NV Nikolaz Voisson, accueil';
 ---
 <!doctype html>
 <html lang={language}>
@@ -64,7 +65,7 @@ const active = (href: string) => path.startsWith(href) || (href === '/contact/' 
     <a class="skip" href="#contenu">{english ? 'Skip to content' : 'Aller au contenu'}</a>
     <header class="site-header">
       <div class="container masthead">
-        <a class="brand" href={paths.home} aria-label={english ? 'Nikolaz Voisson, home' : 'Nikolaz Voisson, accueil'}>
+        <a class="brand" href={paths.home} aria-label={homeLabel}>
           <span aria-hidden="true" class="monogram">NV<span>.</span></span>
           <span class="brand-name">Nikolaz Voisson</span>
         </a>
@@ -72,8 +73,8 @@ const active = (href: string) => path.startsWith(href) || (href === '/contact/' 
           {navigation.map(({href, label}) => <a href={href} aria-current={active(href) ? (path === href ? 'page' : 'location') : undefined}>{label}</a>)}
         </nav>
         <div class="header-tools">
-          {bilingualDocument && <a class="language-link language-document-fr" href={path} aria-label="Français">FR</a>}
-          <a class:list={['language-link', { 'language-document-en': bilingualDocument }]} href={bilingualDocument ? `${path}#english` : english ? alternates?.fr ?? '/' : alternates?.en ?? '/en/'} lang={english ? 'fr' : 'en'} hreflang={english ? 'fr' : 'en'} aria-label={english ? 'Français' : 'English'}>{english ? 'FR' : 'EN'}</a>
+          {bilingualDocument && <a class="language-link language-document-fr" href={path} aria-label="FR · Français">FR</a>}
+          <a class:list={['language-link', { 'language-document-en': bilingualDocument }]} href={bilingualDocument ? `${path}#english` : english ? alternates?.fr ?? '/' : alternates?.en ?? '/en/'} lang={english ? 'fr' : 'en'} hreflang={english ? 'fr' : 'en'} aria-label={english ? 'FR · Français' : 'EN · English'}>{english ? 'FR' : 'EN'}</a>
           <button type="button" class="theme-button" aria-label={english ? 'Light mode' : 'Mode clair'} aria-pressed="false"
             data-light-label={english ? 'Switch to light mode' : 'Passer au thème clair'}
             data-dark-label={english ? 'Switch to dark mode' : 'Passer au thème sombre'} data-theme-toggle hidden>
@@ -86,7 +87,7 @@ const active = (href: string) => path.startsWith(href) || (href === '/contact/' 
     <main id="contenu" tabindex="-1"><slot /></main>
     <footer class="site-footer">
       <div class="container footer-content">
-        <a class="brand" href={paths.home} aria-label={english ? 'Nikolaz Voisson, home' : 'Nikolaz Voisson, accueil'}>
+        <a class="brand" href={paths.home} aria-label={homeLabel}>
           <span aria-hidden="true" class="monogram">NV<span>.</span></span>
           <span>Nikolaz Voisson</span>
         </a>
