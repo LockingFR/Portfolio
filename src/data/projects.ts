@@ -18,6 +18,8 @@ export type Project = {
   name: string;
   englishName?: string;
   image?: string;
+  shareImage?: string;
+  publicApp?: Record<Language, string>;
   stack: string[];
   links?: { href: string; label: Record<Language, string> }[];
   fr: ProjectCopy;
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     slug: 'jarvis-omega',
     name: 'JARVIS Omega',
     image: 'jarvis',
+    shareImage: '/media/partage-jarvis.jpg',
     stack: ['Python', 'JavaScript', 'WebAuthn', 'llama.cpp', 'whisper.cpp', 'Piper'],
     fr: {
       category: 'Orchestration & IA',
@@ -45,12 +48,11 @@ export const projects: Project[] = [
       choices: 'Séparer l’interface, les autorisations et l’exécution permet de vérifier un parcours dans un état de test distinct. Le journal de mission aide à reprendre le suivi après une interruption. Les scénarios de reprise d’exécution disponibles reposent sur des exécuteurs fictifs.',
       privacy: 'Les actions sensibles sont revalidées côté serveur. Les missions en laboratoire s’exécutent dans des environnements séparés. Le projet et son infrastructure restent privés. Les visuels contiennent des données de démonstration.',
       results: [
-        'La revue d’interface documente 108 contrôles réussis sur un serveur de test à état temporaire, dont la confirmation sensible et la restauration de session avec un authentificateur WebAuthn virtuel.',
-        'Les rapports VM documentent des contrôles de séparation réussis sur des scénarios synthétiques. Les preuves consultées ne qualifient pas une exécution d’agents réels en production.',
-        'L’essai vocal et le modèle local sont documentés en préproduction. La fiabilité Siri, le routage distant et la reprise d’agents réels n’ont pas été vérifiés sur une instance active pour ce portfolio.',
+        'L’approbation avec une passkey de test, la restauration de session et l’isolation entre missions ont été vérifiées en laboratoire.',
+        'Le modèle local et la voix ont été essayés en préproduction. Siri, le routage distant et la reprise d’agents réels restent à vérifier de bout en bout.',
       ],
-      alt: 'Interface hors ligne de JARVIS Omega, avec son orbe et le panneau Conversation',
-      caption: 'Capture de la prévisualisation hors ligne avec des données fictives.',
+      alt: 'Mission JARVIS fictive avec l’approbation, le journal et le fichier de résultat',
+      caption: 'Scénario fictif inspiré des parcours de mission testés en laboratoire.',
     },
     en: {
       category: 'AI & orchestration',
@@ -67,21 +69,21 @@ export const projects: Project[] = [
       choices: 'The interface, authorisation and execution are separate, so a flow can be exercised with its own test state. The mission log helps recover context after an interruption. Available execution recovery scenarios used simulated runners.',
       privacy: 'The server revalidates sensitive actions. Lab missions run in separated environments. The project and its infrastructure are private. Visuals use demonstration data.',
       results: [
-        'An interface review records 108 successful checks on a test server with temporary state, including sensitive confirmation and session recovery with a virtual WebAuthn authenticator.',
-        'VM reports document successful separation checks for synthetic scenarios. Those records do not qualify real agent execution in production.',
-        'Staging notes cover voice and the local model. Siri, remote routing and real agent recovery were not verified against a live instance for this portfolio.',
+        'Lab tests covered approval with a test passkey, session restoration and isolation between missions.',
+        'The local model and voice were tried in staging. Siri, remote routing and real agent recovery still need end-to-end testing.',
       ],
-      alt: 'Offline JARVIS Omega interface with the orb and conversation panel',
-      caption: 'Screenshot of the offline preview with fictional data.',
+      alt: 'Fictional JARVIS mission with its approval, journal and output file',
+      caption: 'Fictional scenario based on mission workflows tested in the lab.',
     },
   },
   {
     slug: 'lanterne',
     name: 'Lanterne',
     image: 'lanterne',
+    shareImage: '/media/partage-lanterne.jpg',
+    publicApp: { fr: 'https://lanterne-backup.com/?lang=fr', en: 'https://lanterne-backup.com/?lang=en' },
     stack: ['JavaScript', 'Web Crypto', 'Protobuf', 'Service Worker'],
     links: [
-      { href: 'https://lanterne-backup.com/', label: { fr: 'Ouvrir Lanterne', en: 'Open Lanterne' } },
       { href: 'https://github.com/LockingFR/lanterne', label: { fr: 'Code sur GitHub', en: 'Source on GitHub' } },
     ],
     fr: {
@@ -92,8 +94,8 @@ export const projects: Project[] = [
       features: ['Ouverture avec la clé de récupération et affichage des conversations et médias disponibles.', 'Recherche dans les messages et export HTML autonome d’une conversation.', 'Lecture expérimentale de certaines sauvegardes déjà déchiffrées.'],
       choices: 'Un site statique confie le déchiffrement à Web Crypto et lit les structures nécessaires avec un parseur Protobuf minimal. Le Service Worker sert la consultation hors ligne après chargement.',
       privacy: 'La clé et la sauvegarde restent dans le navigateur. La politique de contenu limite les ressources tierces. Un export HTML contient les messages déchiffrés et doit être conservé comme un fichier privé.',
-      results: ['Cinq contrôles repassés sur une copie isolée avec une sauvegarde fictive. Le texte et un média étaient lisibles, une mauvaise clé a été refusée et la console n’a signalé aucune erreur CSP.'],
-      alt: 'Accueil de Lanterne, avec son illustration et le début du lecteur de sauvegardes',
+      results: ['Un scénario avec une sauvegarde fictive a vérifié la lecture des messages et d’un média, ainsi que le refus d’une clé incorrecte.'],
+      alt: 'Conversation fictive ouverte dans le lecteur de sauvegarde Lanterne',
       caption: 'Capture de Lanterne avec une sauvegarde fictive.',
     },
     en: {
@@ -104,8 +106,8 @@ export const projects: Project[] = [
       features: ['Open a backup with its recovery key and browse conversations and available media.', 'Search messages and export a conversation as standalone HTML.', 'Experimental support for some already decrypted backup files.'],
       choices: 'A static site decrypts data with Web Crypto and reads the structures it needs with a small Protobuf parser. A service worker supports offline use after the site is loaded.',
       privacy: 'The recovery key and backup stay in the browser. A content security policy limits third-party resources. An HTML export contains decrypted messages and should be treated as private.',
-      results: ['Five checks were rerun on an isolated copy with a synthetic backup. Text and media were readable, a wrong key was rejected and the browser reported no CSP errors.'],
-      alt: 'Lanterne homepage with its illustration and the top of the backup reader',
+      results: ['A test with a synthetic backup covered message and media playback and rejection of a wrong key.'],
+      alt: 'Fictional conversation open in the Lanterne backup reader',
       caption: 'Lanterne shown with a synthetic backup.',
     },
   },
@@ -113,33 +115,35 @@ export const projects: Project[] = [
     slug: 'taskboat',
     name: 'Taskboat',
     image: 'taskboat',
+    shareImage: '/media/partage-taskboat.jpg',
+    publicApp: { fr: 'https://taskboat.app/?lang=fr', en: 'https://taskboat.app/?lang=en' },
     stack: ['JavaScript', 'JSON', 'CSV', 'iCalendar', 'Microsoft Graph'],
     links: [
       { href: 'https://github.com/LockingFR/taskboat', label: { fr: 'Code et documentation', en: 'Source and documentation' } },
     ],
     fr: {
       category: 'Web & portabilité',
-      status: 'Code ouvert · import JSON vérifié',
+      status: 'Site public · code ouvert',
       summary: 'Transformer des listes Microsoft To Do en formats réutilisables dans Todoist, Obsidian ou un calendrier.',
       challenge: 'Une liste de tâches perd de sa valeur si le changement d’outil oblige à la recopier. Taskboat propose un point de passage entre un export de données et plusieurs formats d’arrivée.',
       features: ['Import d’un JSON Microsoft Graph et sélection des listes à conserver.', 'Exports JSON, CSV, CSV Todoist, Markdown et ICS avec les champs pris en charge.', 'Réimport d’une sauvegarde Taskboat dans le navigateur.'],
       choices: 'Unifier les tâches importées avant de générer les différents formats limite les écarts entre les exports. Le JSON fournit un parcours utilisable même lorsque la connexion Microsoft est indisponible.',
       privacy: 'La lecture du fichier et la production des exports se font dans le navigateur. Le parcours JSON testé ne requiert ni compte Microsoft ni envoi du fichier à un serveur.',
-      results: ['Onze vérifications repassées sur une copie isolée avec un exemple Graph fictif. Les cinq formats et le réimport ont été contrôlés. La connexion Microsoft n’était pas configurée sur cette copie.'],
-      alt: 'Accueil de Taskboat avec les options d’import et des listes fictives chargées',
-      caption: 'Import dans Taskboat avec des tâches fictives.',
+      results: ['Les cinq formats et le réimport ont été vérifiés à partir d’un fichier Graph fictif. Ce test a utilisé le parcours JSON, sans connexion Microsoft.'],
+      alt: 'Liste de tâches fictive et aperçu du fichier exporté dans Taskboat',
+      caption: 'Tâches fictives importées puis exportées depuis Taskboat.',
     },
     en: {
       category: 'Web & data portability',
-      status: 'Open source · JSON import tested',
+      status: 'Public website · open source',
       summary: 'Convert Microsoft To Do lists into formats for Todoist, Obsidian or a calendar.',
       challenge: 'Switching tools should not require retyping a task list. Taskboat bridges an exported data file and several destination formats.',
       features: ['Import Microsoft Graph JSON and choose the lists to keep.', 'Export to JSON, CSV, Todoist CSV, Markdown and ICS with supported fields.', 'Reimport a Taskboat backup in the browser.'],
       choices: 'A common representation for imported tasks keeps exports consistent across formats. The JSON route works even when Microsoft sign-in is unavailable.',
       privacy: 'The browser reads the input and generates the exports. The tested JSON workflow needs neither a Microsoft account nor a server upload.',
-      results: ['Eleven checks were rerun on an isolated copy with a fictional Graph sample. All five formats and reimport were checked. Microsoft sign-in was not configured on that copy.'],
-      alt: 'Taskboat homepage with import options and fictional lists loaded',
-      caption: 'Taskboat import shown with fictional tasks.',
+      results: ['A fictional Graph file was used to check all five formats and reimport. This test used the JSON workflow without Microsoft sign-in.'],
+      alt: 'Fictional task list and generated export preview in Taskboat',
+      caption: 'Fictional tasks imported and exported in Taskboat.',
     },
   },
   {
@@ -149,23 +153,23 @@ export const projects: Project[] = [
     stack: ['n8n', 'JavaScript', 'IMAP', 'SMTP', 'Data Table'],
     fr: {
       category: 'Automatisation',
-      status: 'Prototype privé · exports audités',
+      status: 'Prototype privé',
       summary: 'Un relais de messagerie qui vérifie les demandes et évite de traiter deux fois le même message.',
       challenge: 'Un relais qui reçoit plusieurs fois un message peut déclencher des envois en double. Il faut contrôler la demande et enregistrer son état avant de la relayer.',
       features: ['Lecture des messages entrants, validation par règles et relais conditionnel.', 'Table de suivi des demandes et workflow distinct d’initialisation du registre.', 'Version de test séparée pour vérifier des cas fictifs.'],
       choices: 'Le workflow de traitement et l’initialisation du registre sont séparés. Le passage par le registre permet de distinguer une nouvelle demande d’un message déjà pris en charge.',
       privacy: 'Le schéma omet les boîtes, les accès et les paramètres de messagerie. Aucun identifiant ou contenu d’e-mail réel n’est publié.',
-      results: ['Lecture des exports de la version de test, du relais et de l’initialisation du registre. Les fichiers consultés étaient désactivés. Aucun envoi réel n’a été déclenché pendant la revue.'],
+      results: ['Les exports du relais et du registre ont été examinés hors ligne. Aucun envoi réel n’a été déclenché.'],
     },
     en: {
       category: 'Automation',
-      status: 'Private prototype · exports reviewed',
+      status: 'Private prototype',
       summary: 'A mail relay that checks requests and avoids processing a message twice.',
       challenge: 'A relay that receives the same email more than once can trigger duplicate sends. The workflow checks a request and records its state before forwarding it.',
       features: ['Read incoming messages, apply rules and forward only when conditions are met.', 'A request registry with a separate setup workflow.', 'A separate test version for fictional cases.'],
       choices: 'Processing and registry setup live in separate workflows. A registry check distinguishes new requests from messages already handled.',
       privacy: 'The diagram omits mailboxes, access details and mail settings. It contains no real email content or credentials.',
-      results: ['The test, relay and registry setup exports were reviewed. The reviewed files were disabled. No real mail was sent during the review.'],
+      results: ['The relay and registry exports were reviewed offline. No real mail was sent.'],
     },
   },
   {
@@ -186,8 +190,8 @@ export const projects: Project[] = [
       choices: 'Le firmware et le gestionnaire sont versionnés séparément. La relecture permet de contrôler la donnée écrite sans tirer de conclusion sur la compatibilité des jeux.',
       privacy: 'Les fichiers de démo et de distribution ne contiennent ni données de tags, ni clés, ni fichiers de jeux. Les données importées par l’utilisateur restent locales.',
       results: ['Le dépôt documente des tests Qt et un démarrage du gestionnaire 1.1.1 sous Windows avec USB désactivé.', 'La relecture USB a été observée avec une version précédente. La qualification du firmware 0.1.2 sur console reste en attente dans le dépôt.'],
-      alt: 'Accueil du gestionnaire Windows PicoAmiibo en profil de test',
-      caption: 'Capture du gestionnaire portable en profil de test.',
+      alt: 'Schéma du transfert et de la relecture USB entre le gestionnaire Windows et le Raspberry Pi Pico',
+      caption: 'Schéma du transfert USB et de la relecture, sans données de tag.',
     },
     en: {
       category: 'Embedded & desktop',
@@ -198,8 +202,8 @@ export const projects: Project[] = [
       choices: 'The firmware and manager are versioned separately. Readback checks the stored data without making claims about game compatibility.',
       privacy: 'Demo and release files contain no tag data, keys or game files. User-imported data stays local.',
       results: ['The repository records Qt tests and a Windows smoke test of manager 1.1.1 with USB disabled.', 'USB readback was observed with an earlier version. The repository still lists console qualification for firmware 0.1.2 as pending.'],
-      alt: 'PicoAmiibo Windows manager home screen in the test profile',
-      caption: 'Screenshot of the portable manager in its test profile.',
+      alt: 'Diagram of USB transfer and readback between the Windows manager and the Raspberry Pi Pico',
+      caption: 'Diagram of USB transfer and readback, with no tag data.',
     },
   },
 ];

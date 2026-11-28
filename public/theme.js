@@ -12,7 +12,11 @@
   const apply = () => {
     const light = selection ? selection === 'light' : preference.matches;
     root.dataset.theme = light ? 'light' : 'dark';
-    document.querySelector('[data-theme-toggle]')?.setAttribute('aria-pressed', String(light));
+    const button = document.querySelector('[data-theme-toggle]');
+    if (button) {
+      button.setAttribute('aria-pressed', String(light));
+      button.title = light ? button.dataset.darkLabel : button.dataset.lightLabel;
+    }
   };
   apply();
   preference.addEventListener('change', apply);

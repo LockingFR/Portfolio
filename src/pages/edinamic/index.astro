@@ -31,12 +31,45 @@ const faq = [
   ['Que faut-il préparer pour parler d’IA ?', 'Une tâche précise, quelques exemples anonymisés et les règles de validation à respecter suffisent pour commencer. Le choix des outils dépend de vos usages et de vos données.'],
 ];
 const prices = quotes ? services.filter((service) => publishedPrice(service.key)) : [];
+const areas = [
+  ['web', 'Web', 'Web', 'Sites et outils web, du site vitrine aux interfaces de traitement de données.', 'Websites and browser tools, from simple showcase sites to data processing interfaces.'],
+  ['automatisation', 'Automatisation', 'Automation', 'Workflows pour structurer les demandes et réduire les tâches répétitives.', 'Workflows for organising requests and reducing repetitive work.'],
+  ['ia', 'Intelligence artificielle', 'Artificial intelligence', 'Prototypage d’usages ciblés avec validation humaine.', 'Prototyping focused use cases with human approval.'],
+  ['assistance', 'Informatique', 'IT', 'Assistance, configuration de postes, optimisation PC et maintenance.', 'IT support, workstation setup, PC optimisation and maintenance.'],
+];
 ---
 <Base title={quotes ? 'Création de sites, automatisation et IA à Saint-Malo · E-DInamic' : 'E-DInamic · Activité en pause'}
   description={quotes
     ? 'E-DInamic accompagne artisans, commerçants, TPE, indépendants et particuliers dans la création de sites, l’automatisation et l’IA autour de Saint-Malo, Dinard, Cancale et Dinan, ou à distance.'
-    : 'E-DInamic est en pause. Découvrez les prestations envisagées autour de Saint-Malo à la reprise de l’activité. Les devis sont fermés.'}
+    : 'E-DInamic est en pause. Les domaines du projet et les réalisations de Nikolaz Voisson autour de Saint-Malo.'}
   path="/edinamic/">
+  {!quotes ? (
+    <section class="container paused-services" aria-labelledby="paused-title">
+      <header class="page-intro">
+        <p class="eyebrow">Saint-Malo · Dinard · Cancale · Dinan</p>
+        <h1 id="paused-title">E-DInamic<span>.</span></h1>
+        <p class="intro-text"><span class="paused-fr">Activité en pause pendant les démarches administratives.</span><span class="paused-en" lang="en">Activity is paused while administrative formalities are completed.</span></p>
+      </header>
+      <div id="english" class="services-language">
+        <a class="text-link paused-fr" href="#english" lang="en">Read in English</a>
+        <a class="text-link paused-en" href="/edinamic/" lang="fr">Lire en français</a>
+      </div>
+      <section id="prestations" class="paused-areas">
+        <h2><span class="paused-fr">Domaines de compétence</span><span class="paused-en" lang="en">Areas of expertise</span></h2>
+        <div class="paused-grid">
+          {areas.map(([id, frTitle, enTitle, fr, en]) => (
+            <div id={id}>
+              {id === 'assistance' && <><span id="pc"></span><span id="maintenance"></span></>}
+              <h3><span class="paused-fr">{frTitle}</span><span class="paused-en" lang="en">{enTitle}</span></h3>
+              <p class="paused-fr">{fr}</p><p class="paused-en" lang="en">{en}</p>
+            </div>
+          ))}
+        </div>
+        <a class="text-link paused-fr" href="/projets/">Voir les projets personnels</a>
+        <a class="text-link paused-en" href="/en/projects/" lang="en">Explore personal projects</a>
+      </section>
+    </section>
+  ) : <>
   <header class="container sales-hero">
     <div class="sales-copy">
       <p class="eyebrow">E-DInamic · Prestations informatiques</p>
@@ -116,4 +149,5 @@ const prices = quotes ? services.filter((service) => publishedPrice(service.key)
       <div><h2>Demandes de devis</h2><p>Les devis restent fermés tant que l’activité est en pause.</p></div>
     )}
   </section>
+  </>}
 </Base>

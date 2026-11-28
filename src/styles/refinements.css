@@ -1,0 +1,68 @@
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body > main { flex: 1; }
+.theme-symbol { width: auto; height: auto; border: 0; background: none; font: 500 1.32rem/1 var(--sans); }
+.theme-button .theme-moon, [data-theme='light'] .theme-button .theme-sun { display: none; }
+[data-theme='light'] .theme-button .theme-moon { display: inline; transform: none; }
+.language-document-fr, body:has(#english:target) .language-document-en { display: none; }
+body:has(#english:target) .language-document-fr { display: inline-grid; }
+
+.home-hero { padding-block: clamp(28px, 4vw, 56px) clamp(24px, 3vw, 42px); }
+.home-location { margin-bottom: 12px; }
+.home-specialty { margin-top: 15px; max-width: 30ch; font-size: clamp(1.3rem, 2.3vw, 2.1rem); }
+.home-intro { margin-top: 8px; }
+.home-actions { margin-top: 16px; }
+.home-portrait { width: min(100%, 332px); }
+.home-projects { margin-top: 0; padding-top: clamp(18px, 2.5vw, 30px); border-top: 1px solid var(--line); }
+.home-projects .section-heading { margin-bottom: 14px; }
+.home-contact { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; margin-block: clamp(30px, 5vw, 60px); padding-block: clamp(20px, 3vw, 30px); }
+.home-contact h2 { font-size: clamp(1.45rem, 3vw, 2.25rem); }
+.home-contact p { margin-top: 5px; color: var(--muted); }
+@media (min-width: 851px) {
+  .home-hero h1 { font-size: clamp(3.8rem, 7.08vw, 5.83rem); }
+}
+@media (max-width: 700px) {
+  .home-hero { padding-block: 24px 22px; }
+  .home-portrait { width: 100%; }
+  .home-specialty { margin-top: 12px; }
+}
+
+.project-card { border-radius: 10px; }
+.project-card h3 a::after { content: none; }
+.project-card h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.project-card.featured { border-top-width: 1px; }
+.project-info { padding: clamp(15px, 2.2vw, 25px); }
+.project-info .eyebrow { margin-bottom: 5px; }
+.project-summary { margin-top: 7px; }
+.project-actions:not(:empty) { display: flex; margin-top: 12px; }
+.project-image, .featured .project-image { margin: auto 0 0; border: none; border-top: 1px solid var(--line); border-radius: 0; }
+.featured .project-image { margin-top: 0; border: none; }
+.case-image { padding: 0; overflow: hidden; }
+.case-image img { border-radius: 0; }
+.case-image figcaption { padding: 9px 14px; }
+.project-card > .workflow-visual { margin: auto 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.workflow-visual { min-height: 0; }
+.workflow-branch { padding-left: 10px; border-left: 2px solid var(--accent); color: var(--muted); font-size: .84rem; }
+@media (max-width: 700px) { .featured .project-image { border-top: 1px solid var(--line); } }
+
+.contact-direct { margin-bottom: clamp(38px, 7vw, 80px); }
+.contact-direct .page-intro { padding-bottom: 25px; }
+.contact-methods { max-width: 640px; padding-top: 22px; border-top: 1px solid var(--line); }
+.contact-address { color: var(--ink); font-size: clamp(1.05rem, 3vw, 1.45rem); overflow-wrap: anywhere; }
+.contact-methods .actions { margin-top: 13px; }
+.contact-methods [hidden] { display: none; }
+.copy-status { min-height: 1.7em; color: var(--muted); font-size: .9rem; margin-top: 7px; }
+.contact-direct .form { max-width: 640px; margin-top: 30px; }
+.language-score { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+
+.paused-services { margin-bottom: clamp(45px, 8vw, 90px); }
+.paused-services .page-intro { padding-bottom: 14px; }
+.services-language { margin-bottom: 20px; }
+.paused-areas { border-top: 1px solid var(--line); padding-top: 20px; }
+.paused-areas > .text-link { margin-top: 20px; }
+.paused-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 26px; margin-top: 10px; }
+.paused-grid > div { padding: 13px 0; border-bottom: 1px solid var(--line); }
+.paused-grid h3 { font-size: 1.25rem; }
+.paused-grid p { margin-top: 5px; color: var(--muted); }
+.paused-en, .paused-services:has(#english:target) .paused-fr { display: none; }
+.paused-services:has(#english:target) .paused-en { display: revert; }
+@media (max-width: 470px) { .paused-grid { grid-template-columns: 1fr; } }

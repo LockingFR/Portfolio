@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Inquiry from './Inquiry.astro';
+import { canShowContactEmail, isHostedPreview, previewFormOrigin } from '../data/form-config';
+import { portfolioPaths, type Language } from '../data/locales';
+import { site } from '../data/site';
+
+const { language = 'fr' } = Astro.props as { language?: Language };
+const english = language === 'en';
+const emailVisible = canShowContactEmail();
+const local = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1';
+const formAvailable = local || Boolean(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() &&
+  (!isHostedPreview() || previewFormOrigin()));
+const intro = english
+  ? 'Hiring, planning a collaboration or curious about a project? Tell me what you have in mind.'
+  : 'Une opportunité de recrutement, une collaboration ou une question sur un projet ? Écrivez-moi.';
+---
+<Base title="Contact · Nikolaz Voisson" description={intro} path={portfolioPaths[language].contact}>
+  <section class="container contact-direct">
+    <header class="page-intro">
+      <p class="eyebrow">{english ? 'Saint-Malo, France · Remote' : 'Saint-Malo · À distance'}</p>
+      <h1>Contact<span>.</span></h1>
+      <p class="intro-text">{intro}</p>
+    </header>
+    {emailVisible && (
+      <div class="contact-methods">
+        <p class="contact-address">{site.email}</p>
+        <div class="actions">
+          <a class="button primary" href={`mailto:${site.email}`}>{english ? 'Email me' : 'M’écrire par e-mail'}</a>
+          <button type="button" class="button secondary" data-copy-email={site.email}
+            data-copy-success={english ? 'Email address copied.' : 'Adresse e-mail copiée.'}
+            data-copy-failure={english ? 'Copy unavailable. Select the address above to copy it manually.' : 'Copie indisponible. Sélectionnez l’adresse ci-dessus pour la copier.'} hidden>
+            {english ? 'Copy email address' : 'Copier l’adresse'}
+          </button>
+        </div>
+        <p class="copy-status" role="status" data-copy-status></p>
+        <a class="text-link" href={site.linkedin}>{english ? 'Contact me on LinkedIn' : 'Me contacter sur LinkedIn'}</a>
+      </div>
+    )}
+    {formAvailable && <Inquiry language={language} />}
+  </section>
+  {emailVisible && <script is:inline src="/copy-email.js" defer></script>}
+</Base>

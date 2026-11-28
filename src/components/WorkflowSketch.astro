@@ -3,12 +3,13 @@ import type { Language } from '../data/locales';
 const { language = 'fr' } = Astro.props as { language?: Language };
 const english = language === 'en';
 const nodes = english
-  ? [['Input', 'Receive'], ['Rules', 'Check'], ['Registry', 'Deduplicate'], ['Output', 'Forward']]
-  : [['Entrée', 'Recevoir'], ['Règles', 'Vérifier'], ['Registre', 'Dédoublonner'], ['Sortie', 'Relayer']];
+  ? [['IMAP', 'Incoming mail'], ['Rules', 'Check request'], ['Registry', 'Check for duplicates'], ['SMTP', 'Forward']]
+  : [['IMAP', 'E-mail reçu'], ['Règles', 'Vérifier la demande'], ['Registre', 'Repérer les doublons'], ['SMTP', 'Relayer']];
 ---
 <div class="workflow-visual">
-  <p class="eyebrow">{english ? 'Workflow diagram' : 'Schéma du workflow'}</p>
+  <p class="eyebrow">{english ? 'Mail relay · workflow diagram' : 'Relais e-mail · schéma du workflow'}</p>
   <ol class="workflow-nodes">
     {nodes.map(([label, step]) => <li><small>{label}</small><strong>{step}</strong></li>)}
   </ol>
+  <p class="workflow-branch">{english ? 'Already processed? The message is skipped.' : 'Message déjà traité ? Le relais s’arrête.'}</p>
 </div>

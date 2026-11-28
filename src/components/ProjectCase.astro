@@ -11,13 +11,13 @@ const name = english ? project.englishName ?? project.name : project.name;
 const index = portfolioPaths[language].projects;
 const label = english ? {
   all: 'All projects', stack: 'Technologies', features: 'What it does', choices: 'Technical decisions',
-  privacy: 'Security and privacy', results: 'Evidence and tests', challenge: 'The problem',
+  privacy: 'Security and privacy', results: 'Testing and limits', challenge: 'The problem',
 } : {
   all: 'Tous les projets', stack: 'Technologies', features: 'Fonctionnalités', choices: 'Choix techniques',
-  privacy: 'Sécurité et confidentialité', results: 'Résultats et tests', challenge: 'Le problème',
+  privacy: 'Sécurité et confidentialité', results: 'Tests et limites', challenge: 'Le problème',
 };
 ---
-<Base title={`${name} · Nikolaz Voisson`} description={copy.summary} path={`${index}${project.slug}/`}>
+<Base title={`${name} · Nikolaz Voisson`} description={copy.summary} path={`${index}${project.slug}/`} image={project.shareImage}>
   <article class:list={['container', 'case-study-v2', { 'case-flagship': project.slug === 'jarvis-omega' }]}>
     <header class="page-intro case-intro">
       <a class="text-link back-link" href={index}>{label.all}</a>
@@ -25,9 +25,10 @@ const label = english ? {
       <h1>{name}<span>.</span></h1>
       <p class="intro-text">{copy.summary}</p>
       <p class="case-status">{copy.status}</p>
-      {project.links && (
+      {(project.publicApp || project.links) && (
         <div class="actions">
-          {project.links.map((link, index) => <a class:list={['button', index === 0 ? 'primary' : 'secondary']} href={link.href}>{link.label[language]}</a>)}
+          {project.publicApp && <a class="button primary" href={project.publicApp[language]}>{english ? 'Try' : 'Essayer'} {name}</a>}
+          {project.links?.map((link) => <a class="button secondary" href={link.href}>{link.label[language]}</a>)}
         </div>
       )}
     </header>

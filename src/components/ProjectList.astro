@@ -4,25 +4,31 @@ import { projects } from '../data/projects';
 import { portfolioPaths, type Language } from '../data/locales';
 interface Props { preview?: boolean; language?: Language }
 const { preview = false, language = 'fr' } = Astro.props;
-const shown = preview ? projects.slice(0, 3) : projects;
+const english = language === 'en';
+const order = ['taskboat', 'lanterne', 'jarvis-omega'];
+const shown = preview ? order.flatMap((slug) => projects.filter((project) => project.slug === slug)) : projects;
 ---
 <div class="project-grid">
-  {shown.map((project, index) => {
+  {shown.map((project) => {
     const copy = project[language];
-    const name = language === 'en' ? project.englishName ?? project.name : project.name;
+    const name = english ? project.englishName ?? project.name : project.name;
+    const href = `${portfolioPaths[language].projects}${project.slug}/`;
     return (
-      <article class:list={['project-card', project.image, { featured: index === 0 }]}>
+      <article class:list={['project-card', { featured: project.slug === 'jarvis-omega' }]}>
         <div class="project-info">
           <p class="eyebrow">{copy.category}</p>
-          <h3><a href={`${portfolioPaths[language].projects}${project.slug}/`}>{name}</a></h3>
+          <h3><a href={href}>{name}</a></h3>
           <p class="project-summary">{copy.summary}</p>
-          <p class="project-status">{copy.status}</p>
+          <div class="project-actions">
+            {project.publicApp && <a class="button secondary" href={project.publicApp[language]}>{english ? 'Try' : 'Essayer'} {name}</a>}
+            {project.slug === 'jarvis-omega' && <a class="text-link" href={href}>{english ? 'Read the case study' : 'Lire l’étude de cas'}</a>}
+          </div>
         </div>
         {project.image ? (
           <div class="project-image">
             <img src={`/media/${project.image}-900.webp`}
               srcset={`/media/${project.image}-480.webp 480w, /media/${project.image}-900.webp 900w`}
-              sizes="(max-width: 700px) calc(100vw - 68px), 570px" width="900" height="535"
+              sizes="(max-width: 700px) calc(100vw - 48px), 570px" width="900" height="535"
               alt={copy.alt} loading="lazy" decoding="async" />
           </div>
         ) : <WorkflowSketch language={language} />}

@@ -8,21 +8,32 @@ const paths = portfolioPaths[language];
 const intro = english
   ? 'Experience in public-facing administration and a portfolio of web, automation and AI projects.'
   : 'Une expérience de l’accueil et du suivi de dossiers, complétée par des projets web, d’automatisation et d’IA.';
-const timeline = english ? [
-  { date: '2024–2026', title: 'BTS studies in SME management', description: 'Studied business administration. The qualification was not awarded.' },
+const experience = english ? [
+  { date: '2026', title: 'Carrefour and temporary assignments', description: 'Retail and production roles involving teamwork, following procedures and adapting to operational needs.' },
+  { date: 'Founded in 2024', title: 'E-DInamic · Founder', description: 'Personal initiative covering web development, automation and IT support. Activity is currently paused.' },
   { date: '2024–2025', title: 'Apprenticeship · DGFiP, Saint-Malo', description: 'Helped taxpayers at the personal tax office, supported case processing and digitised and filed documents.' },
   { date: 'November 2023 – July 2024', title: 'Civic service · DGFiP, Saint-Malo', description: 'Directed visitors, processed correspondence and provided administrative support.' },
 ] : [
-  { date: '2024–2026', title: 'BTS Gestion de la PME', description: 'Formation suivie en gestion et administration de PME. Diplôme non obtenu.' },
+  { date: '2026', title: 'Carrefour et missions d’intérim', description: 'Distribution et production, avec travail en équipe, respect des procédures et adaptation aux besoins du terrain.' },
+  { date: 'Création en 2024', title: 'E-DInamic · Fondateur', description: 'Projet de prestations en développement web, automatisation et assistance informatique. Activité actuellement en pause.' },
   { date: '2024–2025', title: 'Alternance · DGFiP, Saint-Malo', description: 'Accueil au Service des impôts des particuliers, appui au traitement des dossiers, numérisation et classement des documents.' },
   { date: 'Novembre 2023 – juillet 2024', title: 'Service civique · DGFiP, Saint-Malo', description: 'Orientation des visiteurs, traitement du courrier et appui administratif.' },
 ];
+const education = english ? [
+  { date: '2024–2026', title: 'BTS studies in SME management', description: 'CFA Saint-Malo. Studies undertaken, qualification not awarded.' },
+  { date: '2023', title: 'French general baccalaureate', description: 'Specialities: computer science (NSI) and contemporary English (AMC).' },
+] : [
+  { date: '2024–2026', title: 'BTS Gestion de la PME', description: 'Formation suivie au CFA de Saint-Malo. Diplôme non obtenu.' },
+  { date: '2023', title: 'Baccalauréat général', description: 'Spécialités NSI et anglais monde contemporain (AMC).' },
+];
 const skills = english ? [
   { title: 'Web development', copy: 'Astro and TypeScript for this site, browser-based data processing for', project: 'Lanterne', slug: 'lanterne' },
+  { title: 'Data transformation', copy: 'JSON imports and multi-format exports with', project: 'Taskboat', slug: 'taskboat' },
   { title: 'Workflow automation', copy: 'Rules, mail relay and duplicate prevention in', project: 'n8n', slug: 'n8n' },
   { title: 'AI and interface prototyping', copy: 'Local models, mission tracking and human approval flows with', project: 'JARVIS Omega', slug: 'jarvis-omega' },
 ] : [
   { title: 'Développement web', copy: 'Astro et TypeScript pour ce site, traitement de données dans le navigateur pour', project: 'Lanterne', slug: 'lanterne' },
+  { title: 'Transformation de données', copy: 'Import de JSON et export multiformat avec', project: 'Taskboat', slug: 'taskboat' },
   { title: 'Automatisation de workflows', copy: 'Règles de traitement, relais de messagerie et dédoublonnage avec', project: 'n8n', slug: 'n8n' },
   { title: 'IA et prototypage d’interfaces', copy: 'Modèles locaux, suivi de missions et parcours de validation humaine avec', project: 'JARVIS Omega', slug: 'jarvis-omega' },
 ];
@@ -32,21 +43,27 @@ const skills = english ? [
     <header class="page-intro">
       <p class="eyebrow">Nikolaz Voisson</p>
       <h1>{english ? 'Background' : 'Parcours'}<span>.</span></h1>
-      <div class="profile-lead">
-        <p class="intro-text">{intro}</p>
-        <div class="english-score"><p class="eyebrow">{english ? 'English' : 'Anglais'}</p><p>TOEIC 885/990</p></div>
-      </div>
+      <p class="intro-text">{intro}</p>
       <div class="actions">
-        <a class="button primary" href={paths.contact}>{english ? 'Contact me about a role' : 'Me contacter pour un recrutement'}</a>
-        <a class="button secondary" href={site.github}>GitHub</a>
-        <a class="button secondary" href={site.linkedin}>LinkedIn</a>
+        <a class="button primary" href={`/cv/nikolaz-voisson-${language}.pdf`} download>{english ? 'Download résumé (PDF)' : 'Télécharger le CV (PDF)'}</a>
+        <a class="button secondary" href={paths.contact}>{english ? 'Contact me about a role' : 'Me contacter pour un recrutement'}</a>
       </div>
+      <nav class="hero-links" aria-label={english ? 'Professional profiles' : 'Profils professionnels'}>
+        <a href={site.github}>GitHub</a><a href={site.linkedin}>LinkedIn</a>
+      </nav>
     </header>
     <section aria-labelledby="chronologie">
-      <h2 id="chronologie">{english ? 'Experience and education' : 'Expérience et formation'}</h2>
+      <h2 id="chronologie">{english ? 'Professional experience' : 'Expérience professionnelle'}</h2>
       <ol class="timeline">
-        {timeline.map(({ date, title, description }) => <li><p class="eyebrow">{date}</p><h3>{title}</h3><p>{description}</p></li>)}
+        {experience.map(({ date, title, description }) => <li><p class="eyebrow">{date}</p><h3>{title}</h3><p>{description}</p></li>)}
       </ol>
+    </section>
+    <section class="profile-section" aria-labelledby="formation">
+      <h2 id="formation">{english ? 'Education' : 'Formation'}</h2>
+      <ol class="timeline">
+        {education.map(({ date, title, description }) => <li><p class="eyebrow">{date}</p><h3>{title}</h3><p>{description}</p></li>)}
+      </ol>
+      <p class="language-score">{english ? 'English' : 'Anglais'} · TOEIC 885/990</p>
     </section>
     <section class="profile-section" aria-labelledby="competences">
       <h2 id="competences">{english ? 'Technical skills' : 'Compétences techniques'}</h2>
