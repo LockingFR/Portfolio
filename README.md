@@ -34,4 +34,4 @@ Les mentions légales et la politique de confidentialité sont des brouillons. A
 
 L’activité commerciale passe par Fowado (https://fowado.fr/) : `/edinamic/` et `/devis/` redirigent vers fowado.fr (voir `vercel.json`). Garder `EDINAMIC_QUOTES_ENABLED=false` en production pour fermer les devis et laisser les variables du formulaire absentes pour utiliser le contact par e-mail. Mettre à jour la politique de confidentialité avant de rouvrir les formulaires. Tout changement des réglages du site demande une nouvelle construction.
 
-Les mentions légales utilisent `src/data/legal.ts` : identité (EI, nom commercial Fowado, SIREN, RCS) et adresse professionnelle y sont fixées. Le téléphone ne s’affiche que si `EDITOR_PRO_PHONE` (future ligne professionnelle) est renseignée ; aucun numéro personnel ne doit y figurer.
+Les mentions légales utilisent `src/data/legal.ts` : identité (EI, nom commercial Fowado, SIREN, RCS) et adresse professionnelle y sont fixées. Le téléphone vient de `EDITOR_PRO_PHONE` (future ligne professionnelle) ou, en attendant, de `EDITOR_PUBLIC_PHONE` ; ces valeurs restent dans les variables Vercel Production et ne s’affichent pas en aperçu.

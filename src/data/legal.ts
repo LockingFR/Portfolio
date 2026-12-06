@@ -1,7 +1,11 @@
 import { site } from './site';
 
-/** Future ligne professionnelle : laisser vide tant qu’elle n’existe pas. Aucun numéro personnel. */
-const proPhone = import.meta.env.EDITOR_PRO_PHONE?.trim() || '';
+/**
+ * Téléphone des mentions légales : la ligne pro (`EDITOR_PRO_PHONE`) dès qu’elle existe,
+ * sinon le numéro actuel (`EDITOR_PUBLIC_PHONE`, variable Vercel Production). Jamais affiché en aperçu.
+ */
+const preview = process.env.VERCEL_ENV === 'preview';
+const proPhone = preview ? '' : (import.meta.env.EDITOR_PRO_PHONE?.trim() || import.meta.env.EDITOR_PUBLIC_PHONE?.trim() || '');
 
 export const legal = {
   publisher: {
