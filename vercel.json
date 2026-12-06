@@ -39,58 +39,68 @@
   ],
   "redirects": [
     {
+      "source": "/edinamic/",
+      "destination": "https://fowado.fr/",
+      "statusCode": 301
+    },
+    {
+      "source": "/devis/",
+      "destination": "https://fowado.fr/contact/",
+      "statusCode": 301
+    },
+    {
       "source": "/services/",
-      "destination": "/edinamic/",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/services/web/",
-      "destination": "/edinamic/#web",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/services/informatique/",
-      "destination": "/edinamic/#assistance",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/services/reparation-montage-pc/",
-      "destination": "/edinamic/#pc",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/repair/",
-      "destination": "/edinamic/#pc",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/devis/web/",
-      "destination": "/devis/?service=web",
+      "destination": "https://fowado.fr/contact/",
       "statusCode": 301
     },
     {
       "source": "/websites/",
-      "destination": "/edinamic/#web",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/websites/starter/",
-      "destination": "/edinamic/#web",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/websites/pro/",
-      "destination": "/edinamic/#web",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/websites/business/",
-      "destination": "/edinamic/#web",
+      "destination": "https://fowado.fr/",
       "statusCode": 301
     },
     {
       "source": "/websites/quote/",
-      "destination": "/devis/?service=web",
+      "destination": "https://fowado.fr/contact/",
       "statusCode": 301
     }
   ]

@@ -20,7 +20,7 @@ const quotes = canRequestQuote(import.meta.env.DEV || process.env.PORTFOLIO_LOCA
     <p class="intro-text">{message}</p>
     <div class="actions">
       <a class="button primary" href={english ? '/en/contact/' : '/contact/'}>{english ? 'Back to contact' : 'Retour au contact'}</a>
-      {!english && quotes && <a class="button secondary" href="/devis/">Demande de devis</a>}
+      {!english && quotes && <a class="button secondary" href="https://fowado.fr/contact/">Demande de devis</a>}
       {!isHostedPreview() && <a class="button secondary" href={`mailto:${site.email}`}>{english ? 'Write an email' : 'Écrire par e-mail'}</a>}
     </div>
   </section>

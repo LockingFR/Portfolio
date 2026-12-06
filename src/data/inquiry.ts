@@ -8,7 +8,7 @@ export const messages = {
   forbidden: 'La demande doit être envoyée depuis le formulaire de ce site.',
   limited: 'Trop de demandes ont été faites. Attendez quelques minutes avant de réessayer.',
   unavailable: 'Le formulaire est momentanément indisponible. Réessayez plus tard.',
-  quoteClosed: 'Les demandes de devis ouvriront à la reprise de l’activité E-DInamic.',
+  quoteClosed: 'Pour un devis de site web, écrivez-moi depuis fowado.fr.',
 };
 
 export const englishMessages: Record<keyof typeof messages, string> = {
@@ -19,5 +19,5 @@ export const englishMessages: Record<keyof typeof messages, string> = {
   forbidden: 'Send your request from this site’s contact form.',
   limited: 'Too many requests. Wait a few minutes and try again.',
   unavailable: 'The form is temporarily unavailable. Please try again later.',
-  quoteClosed: 'Quote requests will reopen when E-DInamic resumes trading.',
+  quoteClosed: 'For a website quote, please get in touch through fowado.fr.',
 };

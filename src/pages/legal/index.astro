@@ -3,20 +3,15 @@ import Base from '../../layouts/Base.astro';
 import { legal } from '../../data/legal';
 
 const { publisher, host } = legal;
-if (process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && !publisher.details) {
-  throw new Error('Renseigner EDITOR_PUBLIC_ADDRESS et EDITOR_PUBLIC_PHONE avant une construction Vercel Production.');
-}
 ---
 <Base title="Mentions légales · Nikolaz Voisson" description="Informations sur l’édition du site de Nikolaz Voisson et sur son hébergement." path="/legal/">
   <div class="container">
     <header class="page-intro"><h1>Mentions légales<span>.</span></h1></header>
     <div class="legal-content">
-      <p>Ce portfolio présente le parcours et les projets personnels de {publisher.name}.</p>
+      <p>Ce portfolio présente le parcours et les projets de {publisher.name}.</p>
       <h2>Éditeur et directeur de la publication</h2>
-      <p>{publisher.name}</p>
-      {publisher.details ? (
-        <p>{publisher.details.address}<br />Téléphone {publisher.details.phone}</p>
-      ) : <p class="notice">Les coordonnées de l’éditeur seront affichées après validation, avant publication.</p>}
+      <p>{publisher.name}, {publisher.status}, nom commercial <a href={publisher.tradeUrl}>{publisher.tradeName}</a>.<br />SIREN {publisher.siren} · {publisher.rcs}</p>
+      <p>{publisher.address}{publisher.phone && <><br />Téléphone {publisher.phone}</>}</p>
       <p>Contact <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
       <h2>Hébergement</h2>
       <p>{host.name}, {host.address}, États-Unis.<br />Contact juridique <a href={host.legalContact}>{host.phone}</a>.</p>
@@ -24,12 +19,10 @@ if (process.env.VERCEL === '1' && process.env.VERCEL_ENV === 'production' && !pu
 
       <section id="english" lang="en">
         <h2>Legal notice</h2>
-        <p>This portfolio presents {publisher.name}’s background and personal projects.</p>
+        <p>This portfolio presents {publisher.name}’s background and projects.</p>
         <h3>Publisher and publication director</h3>
-        <p>{publisher.name}</p>
-        {publisher.details ? (
-          <p>{publisher.details.address}<br />Telephone {publisher.details.phone}</p>
-        ) : <p class="notice">The publisher’s address and telephone number will be added before publication.</p>}
+        <p>{publisher.name}, sole proprietor (entrepreneur individuel), trading as <a href={publisher.tradeUrl}>{publisher.tradeName}</a>.<br />SIREN {publisher.siren} · {publisher.rcs}</p>
+        <p>{publisher.address}, France{publisher.phone && <><br />Telephone {publisher.phone}</>}</p>
         <p>Contact <a href={`mailto:${publisher.email}`}>{publisher.email}</a>.</p>
         <h3>Hosting</h3>
         <p>{host.name}, {host.address}, United States.<br />Legal contact <a href={host.legalContact}>{host.phone}</a>.</p>

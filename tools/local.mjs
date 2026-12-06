@@ -52,7 +52,7 @@ createServer(async (req, res) => {
       for (const [key, value] of url.searchParams) {
         if (!destination.searchParams.has(key)) destination.searchParams.set(key, value);
       }
-      res.writeHead(rule.statusCode, { Location: destination.pathname + destination.search + destination.hash }).end();
+      res.writeHead(rule.statusCode, { Location: destination.origin === origin ? destination.pathname + destination.search + destination.hash : destination.href }).end();
       return;
     }
     const file = resolve(root, '.' + decodeURIComponent(path), path.endsWith('/') ? 'index.html' : '');

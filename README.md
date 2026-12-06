@@ -1,4 +1,4 @@
-# Nikolaz Voisson · Portfolio et E-DInamic
+# Nikolaz Voisson · Portfolio
 
 Portfolio et pages de prestations prérendus avec Astro. La fonction Vercel `api/message.ts` traite le contact et les demandes de devis. Les images et les polices sont servies localement.
 
@@ -32,6 +32,6 @@ Les projets, les prestations et les tarifs sont définis dans `src/data/site.ts`
 
 Les mentions légales et la politique de confidentialité sont des brouillons. Avant de publier le portfolio, valider les coordonnées d’édition et d’hébergement, les durées et les prestataires du mode de contact retenu. Recetter la réception réelle des messages dans la boîte autorisée de préproduction si le formulaire est actif, ou vérifier la boîte de contact si le site utilise le lien e-mail.
 
-La publication du portfolio peut précéder la reprise d’E-DInamic. Garder `EDINAMIC_QUOTES_ENABLED=false` en production pour fermer les devis et laisser les variables du formulaire absentes pour utiliser le contact par e-mail. Mettre à jour la politique de confidentialité avant de rouvrir les formulaires. Tout changement des réglages du site demande une nouvelle construction.
+L’activité commerciale passe par Fowado (https://fowado.fr/) : `/edinamic/` et `/devis/` redirigent vers fowado.fr (voir `vercel.json`). Garder `EDINAMIC_QUOTES_ENABLED=false` en production pour fermer les devis et laisser les variables du formulaire absentes pour utiliser le contact par e-mail. Mettre à jour la politique de confidentialité avant de rouvrir les formulaires. Tout changement des réglages du site demande une nouvelle construction.
 
-Les mentions légales utilisent `src/data/legal.ts`. Configurer `EDITOR_PUBLIC_ADDRESS` et `EDITOR_PUBLIC_PHONE` uniquement dans les variables Vercel Production après validation des deux valeurs. Ces données sont rendues dans la page des mentions légales au moment du build. La Preview les omet et le build Production Vercel exige les deux valeurs.
+Les mentions légales utilisent `src/data/legal.ts` : identité (EI, nom commercial Fowado, SIREN, RCS) et adresse professionnelle y sont fixées. Le téléphone ne s’affiche que si `EDITOR_PRO_PHONE` (future ligne professionnelle) est renseignée ; aucun numéro personnel ne doit y figurer.

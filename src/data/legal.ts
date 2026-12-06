@@ -1,14 +1,19 @@
 import { site } from './site';
 
-const preview = process.env.VERCEL_ENV === 'preview';
-const address = preview ? undefined : import.meta.env.EDITOR_PUBLIC_ADDRESS?.trim();
-const phone = preview ? undefined : import.meta.env.EDITOR_PUBLIC_PHONE?.trim();
+/** Future ligne professionnelle : laisser vide tant qu’elle n’existe pas. Aucun numéro personnel. */
+const proPhone = import.meta.env.EDITOR_PRO_PHONE?.trim() || '';
 
 export const legal = {
   publisher: {
     name: site.name,
     email: site.email,
-    details: address && phone ? { address, phone } : undefined,
+    status: 'entrepreneur individuel',
+    tradeName: 'Fowado',
+    tradeUrl: 'https://fowado.fr/',
+    siren: '933 152 886',
+    rcs: 'RCS Saint-Malo 933 152 886',
+    address: 'Apt 206, 9 rue Raoulet Brindjonc, 35430 Saint-Père-Marc-en-Poulet',
+    phone: proPhone,
   },
   host: {
     name: 'Vercel Inc.',

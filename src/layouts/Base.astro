@@ -23,11 +23,11 @@ const canonical = new URL(path, site.origin);
 const isPreview = import.meta.env.DEV || process.env.PORTFOLIO_LOCAL === '1' || process.env.VERCEL_ENV === 'preview';
 const navigation = [
   { href: paths.projects, label: english ? 'Projects' : 'Projets' },
-  { href: english ? '/edinamic/#english' : '/edinamic/', label: 'E-DInamic' },
+  { href: 'https://fowado.fr/', label: 'Fowado' },
   { href: paths.about, label: english ? 'Background' : 'Parcours' },
   { href: paths.contact, label: 'Contact' },
 ];
-const active = (href: string) => path.startsWith(href) || (href === '/contact/' && path.startsWith('/devis/'));
+const active = (href: string) => path.startsWith(href);
 const homeLabel = english ? 'NV Nikolaz Voisson, home' : 'NV Nikolaz Voisson, accueil';
 ---
 <!doctype html>

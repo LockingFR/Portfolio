@@ -160,7 +160,7 @@ async function send(request: Request) {
       return reply(request, 'challenge', 422);
     }
 
-    const subject = quote ? 'E-DInamic · Nouvelle demande de devis' : 'Portfolio · Nouveau message';
+    const subject = quote ? 'Fowado · Nouvelle demande de devis' : 'Portfolio · Nouveau message';
     const delivery = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${RESEND_API_KEY}`, 'content-type': 'application/json' },
